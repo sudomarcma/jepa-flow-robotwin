@@ -1,0 +1,4 @@
+Task: blocks_ranking_rgb
+Config: demo_clean
+Instruction: seen
+0.100000

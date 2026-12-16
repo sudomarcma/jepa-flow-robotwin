@@ -1,0 +1,91 @@
+{
+  "task": "click_bell",
+  "config": "demo_clean",
+  "instruction_type": "seen",
+  "trials": 10,
+  "successes": 9,
+  "success_rate": 90.0,
+  "elapsed_min": 15.16,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": true,
+      "steps": 77,
+      "sec": 143.7,
+      "instruction": "Press the blue bell's top center with the right arm firmly."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": true,
+      "steps": 80,
+      "sec": 63.7,
+      "instruction": "Have the right arm click at the blue bell's top center."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": true,
+      "steps": 67,
+      "sec": 50.2,
+      "instruction": "Tap the flat-topped bell's top center with the left arm."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 400,
+      "sec": 322.0,
+      "instruction": "Tap the top center of the white bell."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": true,
+      "steps": 74,
+      "sec": 58.6,
+      "instruction": "Tap the brown-bottomed bell's top center with the left arm."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": true,
+      "steps": 66,
+      "sec": 68.3,
+      "instruction": "Click the smooth blue bell's top center using the right arm."
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": true,
+      "steps": 67,
+      "sec": 58.2,
+      "instruction": "Direct the right arm to touch the bell with circular body's top."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": true,
+      "steps": 54,
+      "sec": 42.9,
+      "instruction": "Push the center of the blue bell using the left arm."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": true,
+      "steps": 47,
+      "sec": 39.9,
+      "instruction": "Press the specified top area of the rounded bell with flat black part."
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": true,
+      "steps": 68,
+      "sec": 55.1,
+      "instruction": "Press the center of the round bell using the right arm."
+    }
+  ]
+}

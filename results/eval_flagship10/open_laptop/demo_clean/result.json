@@ -1,0 +1,91 @@
+{
+  "task": "open_laptop",
+  "config": "demo_clean",
+  "instruction_type": "seen",
+  "trials": 10,
+  "successes": 6,
+  "success_rate": 60.0,
+  "elapsed_min": 58.66,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": true,
+      "steps": 170,
+      "sec": 150.1,
+      "instruction": "Raise the black and silver laptop using the right arm firmly."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": true,
+      "steps": 87,
+      "sec": 69.6,
+      "instruction": "Pull the screen of the silver laptop with dark keys."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": true,
+      "steps": 571,
+      "sec": 405.9,
+      "instruction": "Lift and open the laptop with silver base."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 700,
+      "sec": 554.1,
+      "instruction": "Lift the laptop featuring built-in keyboard to open it up"
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": true,
+      "steps": 665,
+      "sec": 481.3,
+      "instruction": "Raise the sleek black laptop with blue monitor lid using the left arm."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": true,
+      "steps": 168,
+      "sec": 139.7,
+      "instruction": "Raise the slim laptop using the right arm firmly."
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": true,
+      "steps": 159,
+      "sec": 112.4,
+      "instruction": "Open the sleek black Toshiba computing laptop by lifting its lid."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 700,
+      "sec": 467.6,
+      "instruction": "Hold the foldable laptop with patterned keyboard steady, lift lid."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": false,
+      "steps": 700,
+      "sec": 481.5,
+      "instruction": "Carefully open the folding laptop with screen and keyboard using the right arm"
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": false,
+      "steps": 700,
+      "sec": 647.3,
+      "instruction": "Fully open the wood surrounded laptop."
+    }
+  ]
+}

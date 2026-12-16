@@ -1,0 +1,4 @@
+Task: stack_blocks_two
+Config: demo_randomized
+Instruction: unseen
+0.000000

@@ -1,0 +1,52 @@
+{
+  "benchmark": "RoboTwin 2.0 (Aloha-AgileX Bimanual, SAPIEN)",
+  "protocol": {
+    "training_data": "50 demo_clean per task across all 50 tasks (2,500 demos, 548,893 frames, 0 pixel augmentation)",
+    "evaluation_ours": "10 flagship bimanual tasks x (10 demo_clean + 10 demo_randomized) = 200 live SAPIEN rollouts",
+    "evaluation_official_baselines": "50 tasks x (100 demo_clean + 100 demo_randomized) from published RoboTwin 2.0 leaderboard"
+  },
+  "models": [
+    {
+      "name": "DP (2D Diffusion)",
+      "params": "~100M (scratch)",
+      "easy_sr": 28.0,
+      "hard_sr": 0.6,
+      "scope": "50 tasks x 100 trials (official)"
+    },
+    {
+      "name": "ACT (Action Chunking)",
+      "params": "~80M (scratch)",
+      "easy_sr": 29.7,
+      "hard_sr": 1.7,
+      "scope": "50 tasks x 100 trials (official)"
+    },
+    {
+      "name": "DP3 (3D Point Cloud)",
+      "params": "~100M (scratch)",
+      "easy_sr": 55.2,
+      "hard_sr": 5.0,
+      "scope": "50 tasks x 100 trials (official)"
+    },
+    {
+      "name": "RDT-1B (Pretrained VLA)",
+      "params": "1.2B",
+      "easy_sr": 34.5,
+      "hard_sr": 13.7,
+      "scope": "50 tasks x 100 trials (official)"
+    },
+    {
+      "name": "pi0 (Pretrained Flow VLA)",
+      "params": "3.0B",
+      "easy_sr": 46.4,
+      "hard_sr": 16.3,
+      "scope": "50 tasks x 100 trials (official)"
+    },
+    {
+      "name": "JEPA-Flow-50 (Ours, V-JEPA 2 + FLARE)",
+      "params": "507M total (93.1M trainable, 0 pixel aug)",
+      "easy_sr": 48.0,
+      "hard_sr": 6.0,
+      "scope": "10 flagship tasks x 10 trials (200 live SAPIEN rollouts)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Task: place_dual_shoes
+Config: demo_clean
+Instruction: seen
+0.200000

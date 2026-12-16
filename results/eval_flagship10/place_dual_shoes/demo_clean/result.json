@@ -1,0 +1,91 @@
+{
+  "task": "place_dual_shoes",
+  "config": "demo_clean",
+  "instruction_type": "seen",
+  "trials": 10,
+  "successes": 2,
+  "success_rate": 20.0,
+  "elapsed_min": 84.29,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 600,
+      "sec": 1219.4,
+      "instruction": "Arrange the two the white shoe with curved sole, tips left, inside the Nike-branded orange shoe-box."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 600,
+      "sec": 476.5,
+      "instruction": "Put two the shoe with patterned bottom in the orange shoe-box with tips facing left."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": true,
+      "steps": 230,
+      "sec": 190.1,
+      "instruction": "Pick up two the lace-up black and white shoe and set them in the orange shoe-box, tips left."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 600,
+      "sec": 482.7,
+      "instruction": "Place both items matching the smooth green shoe with laces inside the shoe-box with Nike printed logo, make tips face left."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 600,
+      "sec": 469.1,
+      "instruction": "Transfer two the white shoe with curved top, tips left-aligned, into the rectangular shoe-box with orange lid."
+    },
+    {
+      "ep": 6,
+      "seed": 100006,
+      "success": false,
+      "steps": 600,
+      "sec": 511.6,
+      "instruction": "Grab and place both items matching the shoe with colorful stripes in the orange Nike shoe-box with logo, tips left."
+    },
+    {
+      "ep": 7,
+      "seed": 100007,
+      "success": false,
+      "steps": 600,
+      "sec": 496.9,
+      "instruction": "Grab and place both items matching the shoe with black heel patch in the orange Nike shoe-box with logo, tips left."
+    },
+    {
+      "ep": 8,
+      "seed": 100008,
+      "success": false,
+      "steps": 600,
+      "sec": 501.4,
+      "instruction": "Pick up two the plastic brown shoe together and place in the bright orange shoe-box, tips left."
+    },
+    {
+      "ep": 9,
+      "seed": 100009,
+      "success": true,
+      "steps": 225,
+      "sec": 195.4,
+      "instruction": "Put two the shoe with rounded and open form, tips to the left, into the smooth orange box for shoes."
+    },
+    {
+      "ep": 10,
+      "seed": 100011,
+      "success": false,
+      "steps": 600,
+      "sec": 503.5,
+      "instruction": "Pick up two the white shoe with black accents, tips left, and set them in the medium-sized box with Nike swoosh."
+    }
+  ]
+}

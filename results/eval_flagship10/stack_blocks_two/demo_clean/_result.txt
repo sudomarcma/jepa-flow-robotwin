@@ -1,0 +1,4 @@
+Task: stack_blocks_two
+Config: demo_clean
+Instruction: seen
+0.500000

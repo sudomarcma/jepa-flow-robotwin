@@ -1,0 +1,13 @@
+policy_name: jepa_flow
+task_name: null
+task_config: demo_clean
+ckpt_setting: ema_step_40000
+seed: 0
+instruction_type: unseen
+ckpt_path: /content/jepa_work/checkpoints/ema_step_40000.pt
+vjepa_variant: facebook/vjepa2-vitl-fpc64-256
+img_size: 256
+dt_tubelet: 2
+exec_steps: 8
+ode_steps: 10
+cfg_scale: 1.5

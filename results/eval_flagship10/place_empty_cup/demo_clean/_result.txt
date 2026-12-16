@@ -1,0 +1,4 @@
+Task: place_empty_cup
+Config: demo_clean
+Instruction: seen
+0.700000

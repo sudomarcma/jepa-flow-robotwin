@@ -1,0 +1,91 @@
+{
+  "task": "place_empty_cup",
+  "config": "demo_clean",
+  "instruction_type": "seen",
+  "trials": 10,
+  "successes": 7,
+  "success_rate": 70.0,
+  "elapsed_min": 35.57,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 500,
+      "sec": 459.4,
+      "instruction": "Use the arm to position the rounded base blue cup onto the round coaster with light streaks."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": true,
+      "steps": 167,
+      "sec": 131.0,
+      "instruction": "Set the cup with smooth plastic surface onto the wooden coaster using the arm."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": true,
+      "steps": 151,
+      "sec": 115.2,
+      "instruction": "Lift the cylindrical light blue cup and place it over the smooth round palm-sized coaster"
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": true,
+      "steps": 160,
+      "sec": 137.8,
+      "instruction": "Drop the cylindrical light blue cup on top of the small coaster with grain texture."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": true,
+      "steps": 153,
+      "sec": 130.4,
+      "instruction": "Use an arm to drop the cup with smooth plastic surface on the light gray round grainy coaster"
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": true,
+      "steps": 160,
+      "sec": 152.4,
+      "instruction": "Use the arm to position the medium-sized plastic blue cup onto the flat round wooden coaster."
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 500,
+      "sec": 387.6,
+      "instruction": "Position the smooth blue drinking cup on the light gray round grainy coaster with the arm."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": true,
+      "steps": 153,
+      "sec": 123.4,
+      "instruction": "Use the arm to position the plastic cup for drinks on the flat surface gray wooden coaster."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": true,
+      "steps": 163,
+      "sec": 122.9,
+      "instruction": "Stick the medium blue cylindrical cup onto the wooden coaster using the arm."
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": false,
+      "steps": 500,
+      "sec": 362.9,
+      "instruction": "Place the cup with smooth plastic surface on top of the wooden coaster"
+    }
+  ]
+}

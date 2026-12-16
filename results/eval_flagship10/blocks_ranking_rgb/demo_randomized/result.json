@@ -1,0 +1,91 @@
+{
+  "task": "blocks_ranking_rgb",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "elapsed_min": 97.08,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 1200,
+      "sec": 504.9,
+      "instruction": "Pick up red block, set it on the left. Then grab green block, position it next to red block. Finally, place blue block to the right of green block."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 1200,
+      "sec": 522.2,
+      "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 1200,
+      "sec": 745.2,
+      "instruction": "Start by placing red block to the left, followed by green block next to red block, and end with blue block on the far right."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 1200,
+      "sec": 731.0,
+      "instruction": "Arrange red block, green block, and blue block from left to right in a row."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 1200,
+      "sec": 892.3,
+      "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 1200,
+      "sec": 747.9,
+      "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 1200,
+      "sec": 635.4,
+      "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 1200,
+      "sec": 422.4,
+      "instruction": "Set red block on the left, then green block in the center, and finally blue block on the right."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": false,
+      "steps": 1200,
+      "sec": 308.2,
+      "instruction": "Arrange red block, green block, and blue block from left to right in a row."
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": false,
+      "steps": 1200,
+      "sec": 303.9,
+      "instruction": "Arrange red block, green block, and blue block from left to right in a row."
+    }
+  ]
+}

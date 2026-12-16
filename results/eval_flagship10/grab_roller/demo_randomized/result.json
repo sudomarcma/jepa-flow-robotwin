@@ -1,0 +1,91 @@
+{
+  "task": "grab_roller",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "elapsed_min": 53.76,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 400,
+      "sec": 340.6,
+      "instruction": "Hold the light brown cylindrical roller with both arms."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 400,
+      "sec": 341.1,
+      "instruction": "Grab the smooth wooden roller on the table using arms"
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 400,
+      "sec": 325.0,
+      "instruction": "Reach and grab the roller with tapered tips with both arms"
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 400,
+      "sec": 329.5,
+      "instruction": "Grab the roller with tapered tips on the table with arms."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 400,
+      "sec": 320.1,
+      "instruction": "Grab the wooden roller on the table using arms"
+    },
+    {
+      "ep": 6,
+      "seed": 100006,
+      "success": false,
+      "steps": 400,
+      "sec": 327.4,
+      "instruction": "Use both arms to grab the wooden roller."
+    },
+    {
+      "ep": 7,
+      "seed": 100007,
+      "success": false,
+      "steps": 400,
+      "sec": 292.5,
+      "instruction": "Grab the light brown cylindrical roller on the table with arms."
+    },
+    {
+      "ep": 8,
+      "seed": 100008,
+      "success": false,
+      "steps": 400,
+      "sec": 311.5,
+      "instruction": "Use arms to grab the light brown wooden roller."
+    },
+    {
+      "ep": 9,
+      "seed": 100009,
+      "success": false,
+      "steps": 400,
+      "sec": 320.0,
+      "instruction": "Use both arms to grab the roller with tapered tips."
+    },
+    {
+      "ep": 10,
+      "seed": 100011,
+      "success": false,
+      "steps": 400,
+      "sec": 303.6,
+      "instruction": "Use both arms to grab the roller with tapered ends."
+    }
+  ]
+}

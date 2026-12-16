@@ -1,0 +1,91 @@
+{
+  "task": "place_empty_cup",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 3,
+  "success_rate": 30.0,
+  "elapsed_min": 61.6,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 500,
+      "sec": 428.3,
+      "instruction": "Set the small smooth cup down on the light gray coaster."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": true,
+      "steps": 149,
+      "sec": 131.1,
+      "instruction": "Place the blue cup onto the small drink-protecting wooden coaster."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 500,
+      "sec": 419.4,
+      "instruction": "Place the small smooth cup on top of the small drink-protecting wooden coaster."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 500,
+      "sec": 438.0,
+      "instruction": "Place the small smooth cup onto the small drink-protecting wooden coaster"
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": true,
+      "steps": 141,
+      "sec": 117.3,
+      "instruction": "Place the handheld round blue cup onto the small drink-protecting wooden coaster."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 500,
+      "sec": 409.1,
+      "instruction": "Place the blue cup onto the light gray coaster."
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 500,
+      "sec": 461.1,
+      "instruction": "Place the blue cup onto the disc-shaped light gray coaster."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 500,
+      "sec": 533.1,
+      "instruction": "Place the handheld round blue cup onto the small drink-protecting wooden coaster gently."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": false,
+      "steps": 500,
+      "sec": 456.4,
+      "instruction": "Place the blue cup onto the disc-shaped light gray coaster"
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": true,
+      "steps": 334,
+      "sec": 289.0,
+      "instruction": "Place the handheld round blue cup onto the light gray coaster"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Task: beat_block_hammer
+Config: demo_clean
+Instruction: seen
+0.300000

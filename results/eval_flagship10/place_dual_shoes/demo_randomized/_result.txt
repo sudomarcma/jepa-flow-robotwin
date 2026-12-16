@@ -1,0 +1,4 @@
+Task: place_dual_shoes
+Config: demo_randomized
+Instruction: unseen
+0.000000

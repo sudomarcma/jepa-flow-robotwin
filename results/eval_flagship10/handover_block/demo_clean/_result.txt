@@ -1,0 +1,4 @@
+Task: handover_block
+Config: demo_clean
+Instruction: seen
+0.100000

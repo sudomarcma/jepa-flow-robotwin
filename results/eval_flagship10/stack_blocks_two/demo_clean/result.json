@@ -1,0 +1,91 @@
+{
+  "task": "stack_blocks_two",
+  "config": "demo_clean",
+  "instruction_type": "seen",
+  "trials": 10,
+  "successes": 5,
+  "success_rate": 50.0,
+  "elapsed_min": 61.53,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": true,
+      "steps": 297,
+      "sec": 357.0,
+      "instruction": "Shift red block and green block to the middle, then stack green block over red block."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 800,
+      "sec": 387.1,
+      "instruction": "Set red block in the center, then position green block on top of it."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 800,
+      "sec": 416.6,
+      "instruction": "the left arm takes red block, sets it in the center, the left arm places green block on red block."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 800,
+      "sec": 577.3,
+      "instruction": "Move red block with the right arm, then stack green block on it using the left arm."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": true,
+      "steps": 311,
+      "sec": 235.8,
+      "instruction": "Move red block to the middle and put green block on top of it."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 800,
+      "sec": 579.1,
+      "instruction": "Shift red block and green block to the center, then position green block on red block."
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": true,
+      "steps": 292,
+      "sec": 192.2,
+      "instruction": "Place red block in the center, then move green block there and stack green block on red block."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": true,
+      "steps": 294,
+      "sec": 193.1,
+      "instruction": "Move red block and green block to the center, using the left arm and the right arm, and stack green block on top of red block."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": false,
+      "steps": 800,
+      "sec": 533.6,
+      "instruction": "Move red block with the right arm, then stack green block on it using the left arm."
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": true,
+      "steps": 318,
+      "sec": 213.6,
+      "instruction": "Relocate red block to the middle and place green block on it."
+    }
+  ]
+}

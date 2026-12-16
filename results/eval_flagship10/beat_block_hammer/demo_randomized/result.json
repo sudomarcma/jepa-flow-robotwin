@@ -1,0 +1,91 @@
+{
+  "task": "beat_block_hammer",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "elapsed_min": 56.79,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 400,
+      "sec": 303.0,
+      "instruction": "Grab the hammer with claw and smooth head and strike the block"
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 400,
+      "sec": 332.1,
+      "instruction": "Grab the hammer with black handle and beat the block"
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 400,
+      "sec": 376.6,
+      "instruction": "Pick the silver hammer head and claw up and hit the block"
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 400,
+      "sec": 348.5,
+      "instruction": "Grab the silver hammer head and claw and beat the block."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 400,
+      "sec": 346.7,
+      "instruction": "Grab the hammer with black handle and beat the block"
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 400,
+      "sec": 328.5,
+      "instruction": "Grab the hammer with black handle and beat the block"
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 400,
+      "sec": 316.8,
+      "instruction": "Grab the hammer with black handle and beat the block"
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 400,
+      "sec": 337.0,
+      "instruction": "Grab the silver hammer head and claw and hit the block"
+    },
+    {
+      "ep": 9,
+      "seed": 100009,
+      "success": false,
+      "steps": 400,
+      "sec": 339.7,
+      "instruction": "Grab the hammer with black handle and beat the block."
+    },
+    {
+      "ep": 10,
+      "seed": 100010,
+      "success": false,
+      "steps": 400,
+      "sec": 364.1,
+      "instruction": "Use the right arm to grab the hammer with black handle, beat the block."
+    }
+  ]
+}

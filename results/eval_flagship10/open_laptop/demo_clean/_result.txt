@@ -1,0 +1,4 @@
+Task: open_laptop
+Config: demo_clean
+Instruction: seen
+0.600000

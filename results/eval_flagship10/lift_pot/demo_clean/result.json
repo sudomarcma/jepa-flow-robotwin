@@ -1,0 +1,91 @@
+{
+  "task": "lift_pot",
+  "config": "demo_clean",
+  "instruction_type": "seen",
+  "trials": 10,
+  "successes": 5,
+  "success_rate": 50.0,
+  "elapsed_min": 43.88,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": true,
+      "steps": 104,
+      "sec": 130.9,
+      "instruction": "Hold the round kitchenpot with handles firmly and lift it"
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 400,
+      "sec": 388.7,
+      "instruction": "Raise the metal kitchenpot with brown handles together with arms"
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": true,
+      "steps": 110,
+      "sec": 118.8,
+      "instruction": "Grab the round kitchenpot with handles and lift it upwards"
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 400,
+      "sec": 408.1,
+      "instruction": "Bring the medium kitchenpot made of metal upwards together"
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 400,
+      "sec": 504.9,
+      "instruction": "Grasp the kitchenpot with plastic knob on lid and elevate together."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": true,
+      "steps": 112,
+      "sec": 180.9,
+      "instruction": "Hold the gray kitchenpot firmly and lift it"
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 400,
+      "sec": 410.1,
+      "instruction": "Lift the gray pot with blue circular lid carefully using arms"
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 400,
+      "sec": 296.4,
+      "instruction": "Grab the round blue-lid kitchenpot for stovetop and lift together"
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": true,
+      "steps": 111,
+      "sec": 95.0,
+      "instruction": "Raise the kitchenpot for boiling and cooking evenly with arms"
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": true,
+      "steps": 110,
+      "sec": 89.8,
+      "instruction": "Use both arms to raise the medium-sized kitchenpot."
+    }
+  ]
+}

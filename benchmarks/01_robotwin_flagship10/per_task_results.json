@@ -1,0 +1,1842 @@
+{
+  "beat_block_hammer": {
+    "demo_clean": {
+      "task": "beat_block_hammer",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 3,
+      "success_rate": 30.0,
+      "elapsed_min": 40.47,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": true,
+          "steps": 107,
+          "sec": 103.3,
+          "instruction": "Pick the hammer with claw-shaped end with the left arm and hit the block"
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": true,
+          "steps": 361,
+          "sec": 253.5,
+          "instruction": "Pick the handheld medium claw hammer from the table and strike"
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 400,
+          "sec": 279.5,
+          "instruction": "Lift the hammer with claw-shaped end, then beat the block."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 400,
+          "sec": 314.0,
+          "instruction": "Pick up the hammer with two-tone handle and use it on the block"
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": true,
+          "steps": 115,
+          "sec": 93.7,
+          "instruction": "Hold the yellow and black hammer grip and pound the block."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 400,
+          "sec": 311.0,
+          "instruction": "Pick the silver hammer with the right arm and hit the block"
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 400,
+          "sec": 276.3,
+          "instruction": "Grab the hammer with two-tone handle, then hit the block"
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 400,
+          "sec": 261.4,
+          "instruction": "Pick the black and yellow hammer grip and smash the block"
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 400,
+          "sec": 252.6,
+          "instruction": "Grab the black and yellow hammer grip with the left arm and hit the block"
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": false,
+          "steps": 400,
+          "sec": 275.4,
+          "instruction": "Lift the medium-sized metal hammer using the right arm to hit the block."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "beat_block_hammer",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "elapsed_min": 56.79,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 400,
+          "sec": 303.0,
+          "instruction": "Grab the hammer with claw and smooth head and strike the block"
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 400,
+          "sec": 332.1,
+          "instruction": "Grab the hammer with black handle and beat the block"
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 400,
+          "sec": 376.6,
+          "instruction": "Pick the silver hammer head and claw up and hit the block"
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 400,
+          "sec": 348.5,
+          "instruction": "Grab the silver hammer head and claw and beat the block."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 400,
+          "sec": 346.7,
+          "instruction": "Grab the hammer with black handle and beat the block"
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 400,
+          "sec": 328.5,
+          "instruction": "Grab the hammer with black handle and beat the block"
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 400,
+          "sec": 316.8,
+          "instruction": "Grab the hammer with black handle and beat the block"
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 400,
+          "sec": 337.0,
+          "instruction": "Grab the silver hammer head and claw and hit the block"
+        },
+        {
+          "ep": 9,
+          "seed": 100009,
+          "success": false,
+          "steps": 400,
+          "sec": 339.7,
+          "instruction": "Grab the hammer with black handle and beat the block."
+        },
+        {
+          "ep": 10,
+          "seed": 100010,
+          "success": false,
+          "steps": 400,
+          "sec": 364.1,
+          "instruction": "Use the right arm to grab the hammer with black handle, beat the block."
+        }
+      ]
+    }
+  },
+  "blocks_ranking_rgb": {
+    "demo_clean": {
+      "task": "blocks_ranking_rgb",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 1,
+      "success_rate": 10.0,
+      "elapsed_min": 116.22,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": true,
+          "steps": 486,
+          "sec": 391.4,
+          "instruction": "Start by grabbing red block, place it on the leftmost side. Next, position green block beside red block, and finally set blue block to the right of green block."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 1200,
+          "sec": 958.2,
+          "instruction": "Place red block first on the far left, green block next to it, and blue block last on the far right."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 1200,
+          "sec": 888.8,
+          "instruction": "Grab red block, place it on the leftmost spot, add green block to the middle, and set blue block last."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 1200,
+          "sec": 895.9,
+          "instruction": "First, grab red block, then green block, then blue block with the right arm, the left arm, and the right arm, and place them in order left to right."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 1200,
+          "sec": 640.2,
+          "instruction": "Position red block, green block, and blue block from left to right in the specified sequence."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 1200,
+          "sec": 475.8,
+          "instruction": "Start by grabbing red block, place it on the leftmost side. Next, position green block beside red block, and finally set blue block to the right of green block."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 1200,
+          "sec": 493.6,
+          "instruction": "Start with red block on the left, add green block next to it, and then place blue block on the right."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 1200,
+          "sec": 710.9,
+          "instruction": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 1200,
+          "sec": 711.4,
+          "instruction": "Arrange red block, green block, and blue block from left to right using the left arm, the right arm, and the left arm in the order red, green, blue."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": false,
+          "steps": 1200,
+          "sec": 798.0,
+          "instruction": "Use the right arm to grab red block and position it on the left, then the left arm for green block, and the left arm for blue block."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "blocks_ranking_rgb",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "elapsed_min": 97.08,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 1200,
+          "sec": 504.9,
+          "instruction": "Pick up red block, set it on the left. Then grab green block, position it next to red block. Finally, place blue block to the right of green block."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 1200,
+          "sec": 522.2,
+          "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 1200,
+          "sec": 745.2,
+          "instruction": "Start by placing red block to the left, followed by green block next to red block, and end with blue block on the far right."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 1200,
+          "sec": 731.0,
+          "instruction": "Arrange red block, green block, and blue block from left to right in a row."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 1200,
+          "sec": 892.3,
+          "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 1200,
+          "sec": 747.9,
+          "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 1200,
+          "sec": 635.4,
+          "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 1200,
+          "sec": 422.4,
+          "instruction": "Set red block on the left, then green block in the center, and finally blue block on the right."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 1200,
+          "sec": 308.2,
+          "instruction": "Arrange red block, green block, and blue block from left to right in a row."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": false,
+          "steps": 1200,
+          "sec": 303.9,
+          "instruction": "Arrange red block, green block, and blue block from left to right in a row."
+        }
+      ]
+    }
+  },
+  "click_bell": {
+    "demo_clean": {
+      "task": "click_bell",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 9,
+      "success_rate": 90.0,
+      "elapsed_min": 15.16,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": true,
+          "steps": 77,
+          "sec": 143.7,
+          "instruction": "Press the blue bell's top center with the right arm firmly."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": true,
+          "steps": 80,
+          "sec": 63.7,
+          "instruction": "Have the right arm click at the blue bell's top center."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": true,
+          "steps": 67,
+          "sec": 50.2,
+          "instruction": "Tap the flat-topped bell's top center with the left arm."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 400,
+          "sec": 322.0,
+          "instruction": "Tap the top center of the white bell."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": true,
+          "steps": 74,
+          "sec": 58.6,
+          "instruction": "Tap the brown-bottomed bell's top center with the left arm."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": true,
+          "steps": 66,
+          "sec": 68.3,
+          "instruction": "Click the smooth blue bell's top center using the right arm."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": true,
+          "steps": 67,
+          "sec": 58.2,
+          "instruction": "Direct the right arm to touch the bell with circular body's top."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": true,
+          "steps": 54,
+          "sec": 42.9,
+          "instruction": "Push the center of the blue bell using the left arm."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": true,
+          "steps": 47,
+          "sec": 39.9,
+          "instruction": "Press the specified top area of the rounded bell with flat black part."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": true,
+          "steps": 68,
+          "sec": 55.1,
+          "instruction": "Press the center of the round bell using the right arm."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "click_bell",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 3,
+      "success_rate": 30.0,
+      "elapsed_min": 49.68,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": true,
+          "steps": 81,
+          "sec": 192.2,
+          "instruction": "Click the top center of the lightweight bell with smooth surface."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": true,
+          "steps": 63,
+          "sec": 60.5,
+          "instruction": "Click the top center of the medium-sized bell."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 400,
+          "sec": 341.6,
+          "instruction": "Use the right arm to press the lightweight bell with smooth surface's top center."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 400,
+          "sec": 333.8,
+          "instruction": "Find the medium-sized bell and click its top center."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 400,
+          "sec": 347.9,
+          "instruction": "Find the blue bell with glossy finish and click its top center."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 400,
+          "sec": 358.7,
+          "instruction": "Click the top center of the bell with raised round top."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 400,
+          "sec": 350.4,
+          "instruction": "Use the right arm to press the smooth metal bell's top center."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 400,
+          "sec": 395.4,
+          "instruction": "Direct the left arm to click the smooth metal bell's top."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": true,
+          "steps": 182,
+          "sec": 183.2,
+          "instruction": "Find the smooth metal bell and click its top center."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": false,
+          "steps": 400,
+          "sec": 405.7,
+          "instruction": "Use the left arm to press the medium-sized bell's top center."
+        }
+      ]
+    }
+  },
+  "grab_roller": {
+    "demo_clean": {
+      "task": "grab_roller",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 9,
+      "success_rate": 90.0,
+      "elapsed_min": 16.76,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 400,
+          "sec": 306.9,
+          "instruction": "Grasp the light brown wooden roller on the table with arms."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": true,
+          "steps": 91,
+          "sec": 67.3,
+          "instruction": "Use arms to hold the smooth cylindrical roller tightly."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": true,
+          "steps": 98,
+          "sec": 75.2,
+          "instruction": "Securely grab the roller for smoothing materials using both arms."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": true,
+          "steps": 105,
+          "sec": 78.1,
+          "instruction": "Lift the roller with polished surface with your arms."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": true,
+          "steps": 98,
+          "sec": 76.4,
+          "instruction": "Hold the roller with smooth texture on the table with hands."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": true,
+          "steps": 85,
+          "sec": 77.2,
+          "instruction": "Get hold of the solid wood roller using your arms"
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": true,
+          "steps": 96,
+          "sec": 90.3,
+          "instruction": "Both arms should grab the narrow tapered roller now."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": true,
+          "steps": 88,
+          "sec": 77.6,
+          "instruction": "Pick up the narrow tapered roller from the table directly."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": true,
+          "steps": 87,
+          "sec": 78.7,
+          "instruction": "Place hands on the roller with polished surface and lift."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": true,
+          "steps": 91,
+          "sec": 71.7,
+          "instruction": "Grab the light brown wooden roller placed on the table."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "grab_roller",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "elapsed_min": 53.76,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 400,
+          "sec": 340.6,
+          "instruction": "Hold the light brown cylindrical roller with both arms."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 400,
+          "sec": 341.1,
+          "instruction": "Grab the smooth wooden roller on the table using arms"
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 400,
+          "sec": 325.0,
+          "instruction": "Reach and grab the roller with tapered tips with both arms"
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 400,
+          "sec": 329.5,
+          "instruction": "Grab the roller with tapered tips on the table with arms."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 400,
+          "sec": 320.1,
+          "instruction": "Grab the wooden roller on the table using arms"
+        },
+        {
+          "ep": 6,
+          "seed": 100006,
+          "success": false,
+          "steps": 400,
+          "sec": 327.4,
+          "instruction": "Use both arms to grab the wooden roller."
+        },
+        {
+          "ep": 7,
+          "seed": 100007,
+          "success": false,
+          "steps": 400,
+          "sec": 292.5,
+          "instruction": "Grab the light brown cylindrical roller on the table with arms."
+        },
+        {
+          "ep": 8,
+          "seed": 100008,
+          "success": false,
+          "steps": 400,
+          "sec": 311.5,
+          "instruction": "Use arms to grab the light brown wooden roller."
+        },
+        {
+          "ep": 9,
+          "seed": 100009,
+          "success": false,
+          "steps": 400,
+          "sec": 320.0,
+          "instruction": "Use both arms to grab the roller with tapered tips."
+        },
+        {
+          "ep": 10,
+          "seed": 100011,
+          "success": false,
+          "steps": 400,
+          "sec": 303.6,
+          "instruction": "Use both arms to grab the roller with tapered ends."
+        }
+      ]
+    }
+  },
+  "handover_block": {
+    "demo_clean": {
+      "task": "handover_block",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 1,
+      "success_rate": 10.0,
+      "elapsed_min": 95.59,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 800,
+          "sec": 812.2,
+          "instruction": "Grab the red block with the left arm, pass it to the right hand, and drop it on the blue pad."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 800,
+          "sec": 469.2,
+          "instruction": "Lift the red block with the left arm, shift it to the right arm, and set it on the blue pad."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 800,
+          "sec": 593.1,
+          "instruction": "Take the red block, pass it from the left arm to the right arm, and drop it on the blue pad."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 800,
+          "sec": 579.8,
+          "instruction": "Take the red block from the table using your left arm, hand it off to the right one, and rest it on the blue pad."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 800,
+          "sec": 525.2,
+          "instruction": "Grab the red block with the left arm, then set it on the blue pad after handing it to the right arm."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 800,
+          "sec": 556.0,
+          "instruction": "Grab the red block with the left arm, pass it to the right hand, and drop it on the blue pad."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 800,
+          "sec": 646.3,
+          "instruction": "Pick up and handover the red block from the left arm to the right arm, then place it on the blue pad."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 800,
+          "sec": 693.1,
+          "instruction": "The red block should be grabbed with the left arm, handed to the right arm, and placed on the blue pad."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 800,
+          "sec": 619.3,
+          "instruction": "Grasp the red block with your left arm, transfer it into the right, and place it on the blue pad."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": true,
+          "steps": 311,
+          "sec": 233.6,
+          "instruction": "Place the red block onto the blue pad using the right arm after grabbing it with the left."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "handover_block",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "elapsed_min": 124.76,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100001,
+          "success": false,
+          "steps": 800,
+          "sec": 1473.3,
+          "instruction": "Grab the red block with the left arm, switch to the right, and place it on the blue pad."
+        },
+        {
+          "ep": 2,
+          "seed": 100002,
+          "success": false,
+          "steps": 800,
+          "sec": 635.1,
+          "instruction": "Pick up the red block with the left arm, transfer it to the right, and place it on the blue pad."
+        },
+        {
+          "ep": 3,
+          "seed": 100003,
+          "success": false,
+          "steps": 800,
+          "sec": 626.5,
+          "instruction": "Grab the red block with the left arm, hand it to the right arm, and put it on the blue pad."
+        },
+        {
+          "ep": 4,
+          "seed": 100004,
+          "success": false,
+          "steps": 800,
+          "sec": 602.3,
+          "instruction": "Grab the red block with the left arm, switch to the right, and place it on the blue pad."
+        },
+        {
+          "ep": 5,
+          "seed": 100005,
+          "success": false,
+          "steps": 800,
+          "sec": 652.8,
+          "instruction": "Grab the red block with the left arm, switch to the right, and place it on the blue pad."
+        },
+        {
+          "ep": 6,
+          "seed": 100006,
+          "success": false,
+          "steps": 800,
+          "sec": 681.3,
+          "instruction": "Grab the red block with the left arm, switch to the right, and place it on the blue pad."
+        },
+        {
+          "ep": 7,
+          "seed": 100007,
+          "success": false,
+          "steps": 800,
+          "sec": 646.2,
+          "instruction": "Grab the red block with the left arm, transfer it to the right arm, and set it on the blue pad."
+        },
+        {
+          "ep": 8,
+          "seed": 100008,
+          "success": false,
+          "steps": 800,
+          "sec": 819.5,
+          "instruction": "Grab the red block with the left arm, hand it to the right arm, and put it on the blue pad."
+        },
+        {
+          "ep": 9,
+          "seed": 100009,
+          "success": false,
+          "steps": 800,
+          "sec": 702.3,
+          "instruction": "Grab the red block with the left arm, hand it to the right arm, and put it on the blue pad."
+        },
+        {
+          "ep": 10,
+          "seed": 100010,
+          "success": false,
+          "steps": 800,
+          "sec": 631.7,
+          "instruction": "Grab the red block using the left arm, then transfer it to the right arm and place it on the blue pad."
+        }
+      ]
+    }
+  },
+  "lift_pot": {
+    "demo_clean": {
+      "task": "lift_pot",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 5,
+      "success_rate": 50.0,
+      "elapsed_min": 43.88,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": true,
+          "steps": 104,
+          "sec": 130.9,
+          "instruction": "Hold the round kitchenpot with handles firmly and lift it"
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 400,
+          "sec": 388.7,
+          "instruction": "Raise the metal kitchenpot with brown handles together with arms"
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": true,
+          "steps": 110,
+          "sec": 118.8,
+          "instruction": "Grab the round kitchenpot with handles and lift it upwards"
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 400,
+          "sec": 408.1,
+          "instruction": "Bring the medium kitchenpot made of metal upwards together"
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 400,
+          "sec": 504.9,
+          "instruction": "Grasp the kitchenpot with plastic knob on lid and elevate together."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": true,
+          "steps": 112,
+          "sec": 180.9,
+          "instruction": "Hold the gray kitchenpot firmly and lift it"
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 400,
+          "sec": 410.1,
+          "instruction": "Lift the gray pot with blue circular lid carefully using arms"
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 400,
+          "sec": 296.4,
+          "instruction": "Grab the round blue-lid kitchenpot for stovetop and lift together"
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": true,
+          "steps": 111,
+          "sec": 95.0,
+          "instruction": "Raise the kitchenpot for boiling and cooking evenly with arms"
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": true,
+          "steps": 110,
+          "sec": 89.8,
+          "instruction": "Use both arms to raise the medium-sized kitchenpot."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "lift_pot",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "elapsed_min": 52.88,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 400,
+          "sec": 368.4,
+          "instruction": "Lift the gray kitchenpot with rounded edges with both arms"
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 400,
+          "sec": 332.4,
+          "instruction": "Lift the dark gray cooking kitchenpot with both arms"
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 400,
+          "sec": 338.6,
+          "instruction": "Use both arms to lift the kitchenpot with two side handles"
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 400,
+          "sec": 320.9,
+          "instruction": "Grab the kitchenpot with two side handles with both arms."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 400,
+          "sec": 308.4,
+          "instruction": "Lift the medium stove pot with both arms"
+        },
+        {
+          "ep": 6,
+          "seed": 100006,
+          "success": false,
+          "steps": 400,
+          "sec": 316.5,
+          "instruction": "Lift the medium stove pot with both arms"
+        },
+        {
+          "ep": 7,
+          "seed": 100007,
+          "success": false,
+          "steps": 400,
+          "sec": 342.0,
+          "instruction": "Use both arms for the kitchenpot with two side handles"
+        },
+        {
+          "ep": 8,
+          "seed": 100008,
+          "success": false,
+          "steps": 400,
+          "sec": 304.0,
+          "instruction": "Grab the round pot with blue top with both arms."
+        },
+        {
+          "ep": 9,
+          "seed": 100009,
+          "success": false,
+          "steps": 400,
+          "sec": 279.7,
+          "instruction": "Grab the dark gray cooking kitchenpot with both arms."
+        },
+        {
+          "ep": 10,
+          "seed": 100011,
+          "success": false,
+          "steps": 400,
+          "sec": 247.9,
+          "instruction": "Lift the round pot with blue top with both arms"
+        }
+      ]
+    }
+  },
+  "open_laptop": {
+    "demo_clean": {
+      "task": "open_laptop",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 6,
+      "success_rate": 60.0,
+      "elapsed_min": 58.66,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": true,
+          "steps": 170,
+          "sec": 150.1,
+          "instruction": "Raise the black and silver laptop using the right arm firmly."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": true,
+          "steps": 87,
+          "sec": 69.6,
+          "instruction": "Pull the screen of the silver laptop with dark keys."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": true,
+          "steps": 571,
+          "sec": 405.9,
+          "instruction": "Lift and open the laptop with silver base."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 700,
+          "sec": 554.1,
+          "instruction": "Lift the laptop featuring built-in keyboard to open it up"
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": true,
+          "steps": 665,
+          "sec": 481.3,
+          "instruction": "Raise the sleek black laptop with blue monitor lid using the left arm."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": true,
+          "steps": 168,
+          "sec": 139.7,
+          "instruction": "Raise the slim laptop using the right arm firmly."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": true,
+          "steps": 159,
+          "sec": 112.4,
+          "instruction": "Open the sleek black Toshiba computing laptop by lifting its lid."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 700,
+          "sec": 467.6,
+          "instruction": "Hold the foldable laptop with patterned keyboard steady, lift lid."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 700,
+          "sec": 481.5,
+          "instruction": "Carefully open the folding laptop with screen and keyboard using the right arm"
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": false,
+          "steps": 700,
+          "sec": 647.3,
+          "instruction": "Fully open the wood surrounded laptop."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "open_laptop",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "elapsed_min": 97.5,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 700,
+          "sec": 627.6,
+          "instruction": "Lift the compact laptop with orange exterior's lid gently."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 700,
+          "sec": 533.6,
+          "instruction": "Lift the thin rectangular laptop using the left arm"
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 700,
+          "sec": 580.2,
+          "instruction": "Open the laptop with smooth surfaces carefully using the left arm."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 700,
+          "sec": 622.4,
+          "instruction": "Open the laptop with smooth surfaces using the right arm."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 700,
+          "sec": 596.6,
+          "instruction": "Lift the thin rectangular laptop using the right arm"
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 700,
+          "sec": 603.7,
+          "instruction": "Lift the medium laptop with black case using the left arm"
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 700,
+          "sec": 545.9,
+          "instruction": "Lift the silver laptop using the right arm"
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 700,
+          "sec": 534.3,
+          "instruction": "Pull up the silver laptop's lid."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 700,
+          "sec": 583.3,
+          "instruction": "Open the medium laptop with silver body using the right arm."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": false,
+          "steps": 700,
+          "sec": 611.3,
+          "instruction": "Open the foldable laptop using the right arm."
+        }
+      ]
+    }
+  },
+  "place_dual_shoes": {
+    "demo_clean": {
+      "task": "place_dual_shoes",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 2,
+      "success_rate": 20.0,
+      "elapsed_min": 84.29,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 600,
+          "sec": 1219.4,
+          "instruction": "Arrange the two the white shoe with curved sole, tips left, inside the Nike-branded orange shoe-box."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 600,
+          "sec": 476.5,
+          "instruction": "Put two the shoe with patterned bottom in the orange shoe-box with tips facing left."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": true,
+          "steps": 230,
+          "sec": 190.1,
+          "instruction": "Pick up two the lace-up black and white shoe and set them in the orange shoe-box, tips left."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 600,
+          "sec": 482.7,
+          "instruction": "Place both items matching the smooth green shoe with laces inside the shoe-box with Nike printed logo, make tips face left."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 600,
+          "sec": 469.1,
+          "instruction": "Transfer two the white shoe with curved top, tips left-aligned, into the rectangular shoe-box with orange lid."
+        },
+        {
+          "ep": 6,
+          "seed": 100006,
+          "success": false,
+          "steps": 600,
+          "sec": 511.6,
+          "instruction": "Grab and place both items matching the shoe with colorful stripes in the orange Nike shoe-box with logo, tips left."
+        },
+        {
+          "ep": 7,
+          "seed": 100007,
+          "success": false,
+          "steps": 600,
+          "sec": 496.9,
+          "instruction": "Grab and place both items matching the shoe with black heel patch in the orange Nike shoe-box with logo, tips left."
+        },
+        {
+          "ep": 8,
+          "seed": 100008,
+          "success": false,
+          "steps": 600,
+          "sec": 501.4,
+          "instruction": "Pick up two the plastic brown shoe together and place in the bright orange shoe-box, tips left."
+        },
+        {
+          "ep": 9,
+          "seed": 100009,
+          "success": true,
+          "steps": 225,
+          "sec": 195.4,
+          "instruction": "Put two the shoe with rounded and open form, tips to the left, into the smooth orange box for shoes."
+        },
+        {
+          "ep": 10,
+          "seed": 100011,
+          "success": false,
+          "steps": 600,
+          "sec": 503.5,
+          "instruction": "Pick up two the white shoe with black accents, tips left, and set them in the medium-sized box with Nike swoosh."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "place_dual_shoes",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "elapsed_min": 90.89,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 600,
+          "sec": 523.1,
+          "instruction": "Place both items matching the shoe with adjustable laces into the medium cardboard shoe-box, tips left."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 600,
+          "sec": 507.3,
+          "instruction": "Put a pair of the casual brown shoe in the orange box for keeping shoes, tips pointing left."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 600,
+          "sec": 515.6,
+          "instruction": "Lift two the white shoe with tongue logo, tips pointing left, into the medium cardboard shoe-box."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 600,
+          "sec": 580.9,
+          "instruction": "Lift two the white shoe with tongue logo, tips pointing left, into the rectangular Nike box for shoes."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 600,
+          "sec": 674.1,
+          "instruction": "Grab a pair of the casual brown shoe, place left tips in the rectangular Nike box for shoes."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 600,
+          "sec": 714.8,
+          "instruction": "Put a pair of the green shoe in the medium cardboard shoe-box, tips pointing left."
+        },
+        {
+          "ep": 7,
+          "seed": 100008,
+          "success": false,
+          "steps": 600,
+          "sec": 462.8,
+          "instruction": "Pick up two the shoe with padded collar and tongue, tips left, into the medium cardboard shoe-box."
+        },
+        {
+          "ep": 8,
+          "seed": 100010,
+          "success": false,
+          "steps": 600,
+          "sec": 495.8,
+          "instruction": "Grab a pair of the shoe model with ribbed sole, place left tips in the orange box for keeping shoes."
+        },
+        {
+          "ep": 9,
+          "seed": 100011,
+          "success": false,
+          "steps": 600,
+          "sec": 488.6,
+          "instruction": "Lift two the medium adult shoe, tips pointing left, into the medium cardboard shoe-box."
+        },
+        {
+          "ep": 10,
+          "seed": 100012,
+          "success": false,
+          "steps": 600,
+          "sec": 472.7,
+          "instruction": "Pick up two the shoe model with ribbed sole, tips left, into the orange box for keeping shoes."
+        }
+      ]
+    }
+  },
+  "place_empty_cup": {
+    "demo_clean": {
+      "task": "place_empty_cup",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 7,
+      "success_rate": 70.0,
+      "elapsed_min": 35.57,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 500,
+          "sec": 459.4,
+          "instruction": "Use the arm to position the rounded base blue cup onto the round coaster with light streaks."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": true,
+          "steps": 167,
+          "sec": 131.0,
+          "instruction": "Set the cup with smooth plastic surface onto the wooden coaster using the arm."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": true,
+          "steps": 151,
+          "sec": 115.2,
+          "instruction": "Lift the cylindrical light blue cup and place it over the smooth round palm-sized coaster"
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": true,
+          "steps": 160,
+          "sec": 137.8,
+          "instruction": "Drop the cylindrical light blue cup on top of the small coaster with grain texture."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": true,
+          "steps": 153,
+          "sec": 130.4,
+          "instruction": "Use an arm to drop the cup with smooth plastic surface on the light gray round grainy coaster"
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": true,
+          "steps": 160,
+          "sec": 152.4,
+          "instruction": "Use the arm to position the medium-sized plastic blue cup onto the flat round wooden coaster."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 500,
+          "sec": 387.6,
+          "instruction": "Position the smooth blue drinking cup on the light gray round grainy coaster with the arm."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": true,
+          "steps": 153,
+          "sec": 123.4,
+          "instruction": "Use the arm to position the plastic cup for drinks on the flat surface gray wooden coaster."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": true,
+          "steps": 163,
+          "sec": 122.9,
+          "instruction": "Stick the medium blue cylindrical cup onto the wooden coaster using the arm."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": false,
+          "steps": 500,
+          "sec": 362.9,
+          "instruction": "Place the cup with smooth plastic surface on top of the wooden coaster"
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "place_empty_cup",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 3,
+      "success_rate": 30.0,
+      "elapsed_min": 61.6,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 500,
+          "sec": 428.3,
+          "instruction": "Set the small smooth cup down on the light gray coaster."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": true,
+          "steps": 149,
+          "sec": 131.1,
+          "instruction": "Place the blue cup onto the small drink-protecting wooden coaster."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 500,
+          "sec": 419.4,
+          "instruction": "Place the small smooth cup on top of the small drink-protecting wooden coaster."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 500,
+          "sec": 438.0,
+          "instruction": "Place the small smooth cup onto the small drink-protecting wooden coaster"
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": true,
+          "steps": 141,
+          "sec": 117.3,
+          "instruction": "Place the handheld round blue cup onto the small drink-protecting wooden coaster."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 500,
+          "sec": 409.1,
+          "instruction": "Place the blue cup onto the light gray coaster."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 500,
+          "sec": 461.1,
+          "instruction": "Place the blue cup onto the disc-shaped light gray coaster."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 500,
+          "sec": 533.1,
+          "instruction": "Place the handheld round blue cup onto the small drink-protecting wooden coaster gently."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 500,
+          "sec": 456.4,
+          "instruction": "Place the blue cup onto the disc-shaped light gray coaster"
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": true,
+          "steps": 334,
+          "sec": 289.0,
+          "instruction": "Place the handheld round blue cup onto the light gray coaster"
+        }
+      ]
+    }
+  },
+  "stack_blocks_two": {
+    "demo_clean": {
+      "task": "stack_blocks_two",
+      "config": "demo_clean",
+      "instruction_type": "seen",
+      "trials": 10,
+      "successes": 5,
+      "success_rate": 50.0,
+      "elapsed_min": 61.53,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": true,
+          "steps": 297,
+          "sec": 357.0,
+          "instruction": "Shift red block and green block to the middle, then stack green block over red block."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 800,
+          "sec": 387.1,
+          "instruction": "Set red block in the center, then position green block on top of it."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 800,
+          "sec": 416.6,
+          "instruction": "the left arm takes red block, sets it in the center, the left arm places green block on red block."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 800,
+          "sec": 577.3,
+          "instruction": "Move red block with the right arm, then stack green block on it using the left arm."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": true,
+          "steps": 311,
+          "sec": 235.8,
+          "instruction": "Move red block to the middle and put green block on top of it."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 800,
+          "sec": 579.1,
+          "instruction": "Shift red block and green block to the center, then position green block on red block."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": true,
+          "steps": 292,
+          "sec": 192.2,
+          "instruction": "Place red block in the center, then move green block there and stack green block on red block."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": true,
+          "steps": 294,
+          "sec": 193.1,
+          "instruction": "Move red block and green block to the center, using the left arm and the right arm, and stack green block on top of red block."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 800,
+          "sec": 533.6,
+          "instruction": "Move red block with the right arm, then stack green block on it using the left arm."
+        },
+        {
+          "ep": 10,
+          "seed": 100009,
+          "success": true,
+          "steps": 318,
+          "sec": 213.6,
+          "instruction": "Relocate red block to the middle and place green block on it."
+        }
+      ]
+    },
+    "demo_randomized": {
+      "task": "stack_blocks_two",
+      "config": "demo_randomized",
+      "instruction_type": "unseen",
+      "trials": 10,
+      "successes": 0,
+      "success_rate": 0.0,
+      "elapsed_min": 120.47,
+      "episodes": [
+        {
+          "ep": 1,
+          "seed": 100000,
+          "success": false,
+          "steps": 800,
+          "sec": 1418.9,
+          "instruction": "Place red block in the center, then stack green block on it."
+        },
+        {
+          "ep": 2,
+          "seed": 100001,
+          "success": false,
+          "steps": 800,
+          "sec": 609.8,
+          "instruction": "Move red block and green block to the table's center, then stack green block on red block."
+        },
+        {
+          "ep": 3,
+          "seed": 100002,
+          "success": false,
+          "steps": 800,
+          "sec": 671.6,
+          "instruction": "Grab red block, place it at the center, then stack green block on red block."
+        },
+        {
+          "ep": 4,
+          "seed": 100003,
+          "success": false,
+          "steps": 800,
+          "sec": 699.0,
+          "instruction": "Move red block and green block to the center, then stack green block on red block."
+        },
+        {
+          "ep": 5,
+          "seed": 100004,
+          "success": false,
+          "steps": 800,
+          "sec": 640.8,
+          "instruction": "Place red block in the middle, then stack green block on it."
+        },
+        {
+          "ep": 6,
+          "seed": 100005,
+          "success": false,
+          "steps": 800,
+          "sec": 649.1,
+          "instruction": "Move red block and green block to the table's center, then stack green block on red block."
+        },
+        {
+          "ep": 7,
+          "seed": 100006,
+          "success": false,
+          "steps": 800,
+          "sec": 577.7,
+          "instruction": "Bring red block and green block to the center, then position green block above red block."
+        },
+        {
+          "ep": 8,
+          "seed": 100007,
+          "success": false,
+          "steps": 800,
+          "sec": 663.5,
+          "instruction": "Move red block and green block to the center, then stack green block on red block."
+        },
+        {
+          "ep": 9,
+          "seed": 100008,
+          "success": false,
+          "steps": 800,
+          "sec": 672.8,
+          "instruction": "Move red block to the center, then put green block on top."
+        },
+        {
+          "ep": 10,
+          "seed": 100010,
+          "success": false,
+          "steps": 800,
+          "sec": 612.0,
+          "instruction": "Place red block in the center, then stack green block on it."
+        }
+      ]
+    }
+  }
+}

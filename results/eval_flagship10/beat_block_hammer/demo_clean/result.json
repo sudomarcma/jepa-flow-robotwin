@@ -1,0 +1,91 @@
+{
+  "task": "beat_block_hammer",
+  "config": "demo_clean",
+  "instruction_type": "seen",
+  "trials": 10,
+  "successes": 3,
+  "success_rate": 30.0,
+  "elapsed_min": 40.47,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": true,
+      "steps": 107,
+      "sec": 103.3,
+      "instruction": "Pick the hammer with claw-shaped end with the left arm and hit the block"
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": true,
+      "steps": 361,
+      "sec": 253.5,
+      "instruction": "Pick the handheld medium claw hammer from the table and strike"
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 400,
+      "sec": 279.5,
+      "instruction": "Lift the hammer with claw-shaped end, then beat the block."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 400,
+      "sec": 314.0,
+      "instruction": "Pick up the hammer with two-tone handle and use it on the block"
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": true,
+      "steps": 115,
+      "sec": 93.7,
+      "instruction": "Hold the yellow and black hammer grip and pound the block."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 400,
+      "sec": 311.0,
+      "instruction": "Pick the silver hammer with the right arm and hit the block"
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 400,
+      "sec": 276.3,
+      "instruction": "Grab the hammer with two-tone handle, then hit the block"
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 400,
+      "sec": 261.4,
+      "instruction": "Pick the black and yellow hammer grip and smash the block"
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": false,
+      "steps": 400,
+      "sec": 252.6,
+      "instruction": "Grab the black and yellow hammer grip with the left arm and hit the block"
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": false,
+      "steps": 400,
+      "sec": 275.4,
+      "instruction": "Lift the medium-sized metal hammer using the right arm to hit the block."
+    }
+  ]
+}

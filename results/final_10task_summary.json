@@ -1,0 +1,196 @@
+{
+  "model": "JEPA-Flow-50 (V-JEPA2-L 304M frozen + Flan-T5-base 110M frozen + 12L DiT-Flow+FLARE 93.1M trainable)",
+  "total_params_m": 507.1,
+  "trainable_params_m": 93.11,
+  "training_data": "RoboTwin 2.0 LeRobot v2.1 (all 50 tasks x 50 demo_clean = 2,500 demos, 548,893 frames, 0 pixel aug)",
+  "training_steps": 40000,
+  "tasks_evaluated": 10,
+  "trials_per_task_per_setting": 10,
+  "total_live_rollouts": 200,
+  "easy_mean_sr": 48.0,
+  "easy_total_pass": 48,
+  "hard_mean_sr": 6.0,
+  "hard_total_pass": 6,
+  "per_task": {
+    "click_bell": {
+      "demo_clean": {
+        "successes": 9,
+        "trials": 10,
+        "sr": 90.0,
+        "elapsed_min": 15.16,
+        "min_pass_steps": 47,
+        "mean_pass_steps": 66.7
+      },
+      "demo_randomized": {
+        "successes": 3,
+        "trials": 10,
+        "sr": 30.0,
+        "elapsed_min": 49.68,
+        "min_pass_steps": 63,
+        "mean_pass_steps": 108.7
+      }
+    },
+    "grab_roller": {
+      "demo_clean": {
+        "successes": 9,
+        "trials": 10,
+        "sr": 90.0,
+        "elapsed_min": 16.76,
+        "min_pass_steps": 85,
+        "mean_pass_steps": 93.2
+      },
+      "demo_randomized": {
+        "successes": 0,
+        "trials": 10,
+        "sr": 0.0,
+        "elapsed_min": 53.76,
+        "min_pass_steps": null,
+        "mean_pass_steps": null
+      }
+    },
+    "place_empty_cup": {
+      "demo_clean": {
+        "successes": 7,
+        "trials": 10,
+        "sr": 70.0,
+        "elapsed_min": 35.57,
+        "min_pass_steps": 151,
+        "mean_pass_steps": 158.1
+      },
+      "demo_randomized": {
+        "successes": 3,
+        "trials": 10,
+        "sr": 30.0,
+        "elapsed_min": 61.6,
+        "min_pass_steps": 141,
+        "mean_pass_steps": 208.0
+      }
+    },
+    "open_laptop": {
+      "demo_clean": {
+        "successes": 6,
+        "trials": 10,
+        "sr": 60.0,
+        "elapsed_min": 58.66,
+        "min_pass_steps": 87,
+        "mean_pass_steps": 303.3
+      },
+      "demo_randomized": {
+        "successes": 0,
+        "trials": 10,
+        "sr": 0.0,
+        "elapsed_min": 97.5,
+        "min_pass_steps": null,
+        "mean_pass_steps": null
+      }
+    },
+    "lift_pot": {
+      "demo_clean": {
+        "successes": 5,
+        "trials": 10,
+        "sr": 50.0,
+        "elapsed_min": 43.88,
+        "min_pass_steps": 104,
+        "mean_pass_steps": 109.4
+      },
+      "demo_randomized": {
+        "successes": 0,
+        "trials": 10,
+        "sr": 0.0,
+        "elapsed_min": 52.88,
+        "min_pass_steps": null,
+        "mean_pass_steps": null
+      }
+    },
+    "stack_blocks_two": {
+      "demo_clean": {
+        "successes": 5,
+        "trials": 10,
+        "sr": 50.0,
+        "elapsed_min": 61.53,
+        "min_pass_steps": 292,
+        "mean_pass_steps": 302.4
+      },
+      "demo_randomized": {
+        "successes": 0,
+        "trials": 10,
+        "sr": 0.0,
+        "elapsed_min": 120.47,
+        "min_pass_steps": null,
+        "mean_pass_steps": null
+      }
+    },
+    "beat_block_hammer": {
+      "demo_clean": {
+        "successes": 3,
+        "trials": 10,
+        "sr": 30.0,
+        "elapsed_min": 40.47,
+        "min_pass_steps": 107,
+        "mean_pass_steps": 194.3
+      },
+      "demo_randomized": {
+        "successes": 0,
+        "trials": 10,
+        "sr": 0.0,
+        "elapsed_min": 56.79,
+        "min_pass_steps": null,
+        "mean_pass_steps": null
+      }
+    },
+    "place_dual_shoes": {
+      "demo_clean": {
+        "successes": 2,
+        "trials": 10,
+        "sr": 20.0,
+        "elapsed_min": 84.29,
+        "min_pass_steps": 225,
+        "mean_pass_steps": 227.5
+      },
+      "demo_randomized": {
+        "successes": 0,
+        "trials": 10,
+        "sr": 0.0,
+        "elapsed_min": 90.89,
+        "min_pass_steps": null,
+        "mean_pass_steps": null
+      }
+    },
+    "blocks_ranking_rgb": {
+      "demo_clean": {
+        "successes": 1,
+        "trials": 10,
+        "sr": 10.0,
+        "elapsed_min": 116.22,
+        "min_pass_steps": 486,
+        "mean_pass_steps": 486.0
+      },
+      "demo_randomized": {
+        "successes": 0,
+        "trials": 10,
+        "sr": 0.0,
+        "elapsed_min": 97.08,
+        "min_pass_steps": null,
+        "mean_pass_steps": null
+      }
+    },
+    "handover_block": {
+      "demo_clean": {
+        "successes": 1,
+        "trials": 10,
+        "sr": 10.0,
+        "elapsed_min": 95.59,
+        "min_pass_steps": 311,
+        "mean_pass_steps": 311.0
+      },
+      "demo_randomized": {
+        "successes": 0,
+        "trials": 10,
+        "sr": 0.0,
+        "elapsed_min": 124.76,
+        "min_pass_steps": null,
+        "mean_pass_steps": null
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Task: grab_roller
+Config: demo_clean
+Instruction: seen
+0.900000

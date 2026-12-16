@@ -1,0 +1,91 @@
+{
+  "task": "place_dual_shoes",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "elapsed_min": 90.89,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 600,
+      "sec": 523.1,
+      "instruction": "Place both items matching the shoe with adjustable laces into the medium cardboard shoe-box, tips left."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 600,
+      "sec": 507.3,
+      "instruction": "Put a pair of the casual brown shoe in the orange box for keeping shoes, tips pointing left."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 600,
+      "sec": 515.6,
+      "instruction": "Lift two the white shoe with tongue logo, tips pointing left, into the medium cardboard shoe-box."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 600,
+      "sec": 580.9,
+      "instruction": "Lift two the white shoe with tongue logo, tips pointing left, into the rectangular Nike box for shoes."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 600,
+      "sec": 674.1,
+      "instruction": "Grab a pair of the casual brown shoe, place left tips in the rectangular Nike box for shoes."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 600,
+      "sec": 714.8,
+      "instruction": "Put a pair of the green shoe in the medium cardboard shoe-box, tips pointing left."
+    },
+    {
+      "ep": 7,
+      "seed": 100008,
+      "success": false,
+      "steps": 600,
+      "sec": 462.8,
+      "instruction": "Pick up two the shoe with padded collar and tongue, tips left, into the medium cardboard shoe-box."
+    },
+    {
+      "ep": 8,
+      "seed": 100010,
+      "success": false,
+      "steps": 600,
+      "sec": 495.8,
+      "instruction": "Grab a pair of the shoe model with ribbed sole, place left tips in the orange box for keeping shoes."
+    },
+    {
+      "ep": 9,
+      "seed": 100011,
+      "success": false,
+      "steps": 600,
+      "sec": 488.6,
+      "instruction": "Lift two the medium adult shoe, tips pointing left, into the medium cardboard shoe-box."
+    },
+    {
+      "ep": 10,
+      "seed": 100012,
+      "success": false,
+      "steps": 600,
+      "sec": 472.7,
+      "instruction": "Pick up two the shoe model with ribbed sole, tips left, into the orange box for keeping shoes."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "task": "grab_roller",
+  "config": "demo_clean",
+  "instruction_type": "seen",
+  "trials": 10,
+  "successes": 9,
+  "success_rate": 90.0,
+  "elapsed_min": 16.76,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 400,
+      "sec": 306.9,
+      "instruction": "Grasp the light brown wooden roller on the table with arms."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": true,
+      "steps": 91,
+      "sec": 67.3,
+      "instruction": "Use arms to hold the smooth cylindrical roller tightly."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": true,
+      "steps": 98,
+      "sec": 75.2,
+      "instruction": "Securely grab the roller for smoothing materials using both arms."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": true,
+      "steps": 105,
+      "sec": 78.1,
+      "instruction": "Lift the roller with polished surface with your arms."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": true,
+      "steps": 98,
+      "sec": 76.4,
+      "instruction": "Hold the roller with smooth texture on the table with hands."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": true,
+      "steps": 85,
+      "sec": 77.2,
+      "instruction": "Get hold of the solid wood roller using your arms"
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": true,
+      "steps": 96,
+      "sec": 90.3,
+      "instruction": "Both arms should grab the narrow tapered roller now."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": true,
+      "steps": 88,
+      "sec": 77.6,
+      "instruction": "Pick up the narrow tapered roller from the table directly."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": true,
+      "steps": 87,
+      "sec": 78.7,
+      "instruction": "Place hands on the roller with polished surface and lift."
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": true,
+      "steps": 91,
+      "sec": 71.7,
+      "instruction": "Grab the light brown wooden roller placed on the table."
+    }
+  ]
+}

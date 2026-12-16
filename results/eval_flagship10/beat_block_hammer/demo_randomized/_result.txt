@@ -1,0 +1,4 @@
+Task: beat_block_hammer
+Config: demo_randomized
+Instruction: unseen
+0.000000

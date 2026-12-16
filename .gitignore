@@ -1,0 +1,16 @@
+# Large model weights & raw MP4 recordings (host on HuggingFace / GitHub Releases)
+checkpoints/*.pt
+results/best_videos/*.mp4
+results/eval_flagship10/*/*/*.mp4
+*.tar.gz
+*.zip
+
+# Local runtime logs & OS files
+__pycache__/
+*.pyc
+.DS_Store
+colab_monitor.log
+colab_keepalive.pid
+.train_notified
+.eval10_notified
+.venv/

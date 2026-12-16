@@ -1,0 +1,91 @@
+{
+  "task": "open_laptop",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "elapsed_min": 97.5,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 700,
+      "sec": 627.6,
+      "instruction": "Lift the compact laptop with orange exterior's lid gently."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 700,
+      "sec": 533.6,
+      "instruction": "Lift the thin rectangular laptop using the left arm"
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 700,
+      "sec": 580.2,
+      "instruction": "Open the laptop with smooth surfaces carefully using the left arm."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 700,
+      "sec": 622.4,
+      "instruction": "Open the laptop with smooth surfaces using the right arm."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 700,
+      "sec": 596.6,
+      "instruction": "Lift the thin rectangular laptop using the right arm"
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 700,
+      "sec": 603.7,
+      "instruction": "Lift the medium laptop with black case using the left arm"
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 700,
+      "sec": 545.9,
+      "instruction": "Lift the silver laptop using the right arm"
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 700,
+      "sec": 534.3,
+      "instruction": "Pull up the silver laptop's lid."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": false,
+      "steps": 700,
+      "sec": 583.3,
+      "instruction": "Open the medium laptop with silver body using the right arm."
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": false,
+      "steps": 700,
+      "sec": 611.3,
+      "instruction": "Open the foldable laptop using the right arm."
+    }
+  ]
+}

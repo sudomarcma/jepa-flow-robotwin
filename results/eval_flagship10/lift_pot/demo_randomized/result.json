@@ -1,0 +1,91 @@
+{
+  "task": "lift_pot",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "elapsed_min": 52.88,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 400,
+      "sec": 368.4,
+      "instruction": "Lift the gray kitchenpot with rounded edges with both arms"
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 400,
+      "sec": 332.4,
+      "instruction": "Lift the dark gray cooking kitchenpot with both arms"
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 400,
+      "sec": 338.6,
+      "instruction": "Use both arms to lift the kitchenpot with two side handles"
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 400,
+      "sec": 320.9,
+      "instruction": "Grab the kitchenpot with two side handles with both arms."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 400,
+      "sec": 308.4,
+      "instruction": "Lift the medium stove pot with both arms"
+    },
+    {
+      "ep": 6,
+      "seed": 100006,
+      "success": false,
+      "steps": 400,
+      "sec": 316.5,
+      "instruction": "Lift the medium stove pot with both arms"
+    },
+    {
+      "ep": 7,
+      "seed": 100007,
+      "success": false,
+      "steps": 400,
+      "sec": 342.0,
+      "instruction": "Use both arms for the kitchenpot with two side handles"
+    },
+    {
+      "ep": 8,
+      "seed": 100008,
+      "success": false,
+      "steps": 400,
+      "sec": 304.0,
+      "instruction": "Grab the round pot with blue top with both arms."
+    },
+    {
+      "ep": 9,
+      "seed": 100009,
+      "success": false,
+      "steps": 400,
+      "sec": 279.7,
+      "instruction": "Grab the dark gray cooking kitchenpot with both arms."
+    },
+    {
+      "ep": 10,
+      "seed": 100011,
+      "success": false,
+      "steps": 400,
+      "sec": 247.9,
+      "instruction": "Lift the round pot with blue top with both arms"
+    }
+  ]
+}

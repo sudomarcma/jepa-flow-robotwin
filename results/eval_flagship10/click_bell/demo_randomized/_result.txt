@@ -1,0 +1,4 @@
+Task: click_bell
+Config: demo_randomized
+Instruction: unseen
+0.300000

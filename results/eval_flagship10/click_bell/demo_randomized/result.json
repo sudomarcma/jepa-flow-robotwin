@@ -1,0 +1,91 @@
+{
+  "task": "click_bell",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 3,
+  "success_rate": 30.0,
+  "elapsed_min": 49.68,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": true,
+      "steps": 81,
+      "sec": 192.2,
+      "instruction": "Click the top center of the lightweight bell with smooth surface."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": true,
+      "steps": 63,
+      "sec": 60.5,
+      "instruction": "Click the top center of the medium-sized bell."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 400,
+      "sec": 341.6,
+      "instruction": "Use the right arm to press the lightweight bell with smooth surface's top center."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 400,
+      "sec": 333.8,
+      "instruction": "Find the medium-sized bell and click its top center."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 400,
+      "sec": 347.9,
+      "instruction": "Find the blue bell with glossy finish and click its top center."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 400,
+      "sec": 358.7,
+      "instruction": "Click the top center of the bell with raised round top."
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 400,
+      "sec": 350.4,
+      "instruction": "Use the right arm to press the smooth metal bell's top center."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 400,
+      "sec": 395.4,
+      "instruction": "Direct the left arm to click the smooth metal bell's top."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": true,
+      "steps": 182,
+      "sec": 183.2,
+      "instruction": "Find the smooth metal bell and click its top center."
+    },
+    {
+      "ep": 10,
+      "seed": 100009,
+      "success": false,
+      "steps": 400,
+      "sec": 405.7,
+      "instruction": "Use the left arm to press the medium-sized bell's top center."
+    }
+  ]
+}

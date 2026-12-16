@@ -1,0 +1,91 @@
+{
+  "task": "stack_blocks_two",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "elapsed_min": 120.47,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100000,
+      "success": false,
+      "steps": 800,
+      "sec": 1418.9,
+      "instruction": "Place red block in the center, then stack green block on it."
+    },
+    {
+      "ep": 2,
+      "seed": 100001,
+      "success": false,
+      "steps": 800,
+      "sec": 609.8,
+      "instruction": "Move red block and green block to the table's center, then stack green block on red block."
+    },
+    {
+      "ep": 3,
+      "seed": 100002,
+      "success": false,
+      "steps": 800,
+      "sec": 671.6,
+      "instruction": "Grab red block, place it at the center, then stack green block on red block."
+    },
+    {
+      "ep": 4,
+      "seed": 100003,
+      "success": false,
+      "steps": 800,
+      "sec": 699.0,
+      "instruction": "Move red block and green block to the center, then stack green block on red block."
+    },
+    {
+      "ep": 5,
+      "seed": 100004,
+      "success": false,
+      "steps": 800,
+      "sec": 640.8,
+      "instruction": "Place red block in the middle, then stack green block on it."
+    },
+    {
+      "ep": 6,
+      "seed": 100005,
+      "success": false,
+      "steps": 800,
+      "sec": 649.1,
+      "instruction": "Move red block and green block to the table's center, then stack green block on red block."
+    },
+    {
+      "ep": 7,
+      "seed": 100006,
+      "success": false,
+      "steps": 800,
+      "sec": 577.7,
+      "instruction": "Bring red block and green block to the center, then position green block above red block."
+    },
+    {
+      "ep": 8,
+      "seed": 100007,
+      "success": false,
+      "steps": 800,
+      "sec": 663.5,
+      "instruction": "Move red block and green block to the center, then stack green block on red block."
+    },
+    {
+      "ep": 9,
+      "seed": 100008,
+      "success": false,
+      "steps": 800,
+      "sec": 672.8,
+      "instruction": "Move red block to the center, then put green block on top."
+    },
+    {
+      "ep": 10,
+      "seed": 100010,
+      "success": false,
+      "steps": 800,
+      "sec": 612.0,
+      "instruction": "Place red block in the center, then stack green block on it."
+    }
+  ]
+}

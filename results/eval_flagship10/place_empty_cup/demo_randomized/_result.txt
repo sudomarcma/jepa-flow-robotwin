@@ -1,0 +1,4 @@
+Task: place_empty_cup
+Config: demo_randomized
+Instruction: unseen
+0.300000

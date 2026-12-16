@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEPA-Flow-50 on RoboTwin 2.0 — V-JEPA 2 + Asymmetric FLARE Flow Matching</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --orange: #fb923c;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 80px; }
+    h1 { font-size: 2.2rem; margin: 0 0 10px; color: #f8fafc; }
+    h2 { font-size: 1.45rem; margin: 44px 0 16px; color: #f8fafc; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 1.1rem; color: var(--accent); margin: 24px 0 10px; }
+    p, li { color: var(--text); }
+    .sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+    .hero-img, .chart-img { width: 100%; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+    .hero-img { background: transparent; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card img { width: 100%; border-radius: 8px; display: block; }
+    .cap { font-size: 0.9rem; color: var(--muted); margin-top: 10px; }
+    .pill {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 700; margin-right: 6px;
+    }
+    .pill-hard { background: rgba(251,146,60,0.18); color: var(--orange); }
+    .pill-easy { background: rgba(56,189,248,0.18); color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.94rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    tr.ours { background: rgba(52,211,153,0.08); font-weight: 700; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 28px; }
+    .btn {
+      background: #1e293b; border: 1px solid #334155; color: #f8fafc;
+      padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+    }
+    .btn:hover { background: #334155; text-decoration: none; }
+    footer { margin-top: 64px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>JEPA-Flow-50 on RoboTwin 2.0</h1>
+    <p class="sub">Frozen Human-Video Meta V-JEPA 2 ViT-L + 12-Layer 1D-RoPE DiT Rectified Flow Matching + Asymmetric FLARE World-Model Alignment</p>
+
+    <div class="badges">
+      <img src="assets/badges/backbone.svg" alt="Backbone"/>
+      <img src="assets/badges/trainable.svg" alt="Trainable"/>
+      <img src="assets/badges/easy_sr.svg" alt="Easy SR"/>
+      <img src="assets/badges/hard_sr.svg" alt="Hard SR"/>
+      <img src="assets/badges/rollouts.svg" alt="Rollouts"/>
+      <img src="assets/badges/license.svg" alt="License"/>
+    </div>
+
+    <div class="links">
+      <a class="btn" href="docs/TECHNICAL_REPORT.md">Technical Report (EN)</a>
+      <a class="btn" href="docs/FAQ_CN.md">中文原理与问答 (FAQ_CN)</a>
+      <a class="btn" href="benchmarks/leaderboard.json">Leaderboard JSON</a>
+      <a class="btn" href="benchmarks/01_robotwin_flagship10/summary.json">200-Rollout Raw Summary</a>
+    </div>
+
+    <img class="hero-img" src="assets/00_cover_scorecard.svg" alt="JEPA-Flow-50 Cover Scorecard"/>
+
+    <h2>1. Zero-Augmentation Hard 5-Axis Domain Randomization Passes</h2>
+    <p>Trained strictly on solid white tables (<code>demo_clean</code>, <strong>zero color/lighting/background augmentation</strong>), JEPA-Flow-50 survives unseen textured tabletops, dense distractor clutter, lighting shifts, and unseen paraphrased instructions.</p>
+    <div class="grid-2">
+      <div class="card">
+        <img src="assets/demo_hard_place_empty_cup.gif" alt="place_empty_cup Hard PASS"/>
+        <div class="cap"><span class="pill pill-hard">HARD 5-AXIS DR · PASS (133 st)</span> <strong>place_empty_cup (30% Hard SR)</strong> — Ignores mallet, pink container, coffee carton &amp; floral plate on striped green wood.</div>
+      </div>
+      <div class="card">
+        <img src="assets/demo_hard_click_bell.gif" alt="click_bell Hard PASS"/>
+        <div class="cap"><span class="pill pill-hard">HARD 5-AXIS DR · PASS (63 st)</span> <strong>click_bell (30% Hard SR)</strong> — Ignores TV remote, fork, pen &amp; scanner on olive cloth to tap bell top center.</div>
+      </div>
+    </div>
+
+    <h2>2. Multi-Task Easy Bimanual Coordination Passes (Single 50-Task Checkpoint)</h2>
+    <div class="grid-3">
+      <div class="card">
+        <img src="assets/demo_easy_stack_blocks_two.gif" alt="stack_blocks_two PASS"/>
+        <div class="cap"><span class="pill pill-easy">EASY · 50% SR</span> <strong>stack_blocks_two</strong> (287 st)</div>
+      </div>
+      <div class="card">
+        <img src="assets/demo_easy_open_laptop.gif" alt="open_laptop PASS"/>
+        <div class="cap"><span class="pill pill-easy">EASY · 60% SR</span> <strong>open_laptop</strong> (82 st)</div>
+      </div>
+      <div class="card">
+        <img src="assets/demo_easy_grab_roller.gif" alt="grab_roller PASS"/>
+        <div class="cap"><span class="pill pill-easy">EASY · 90% SR</span> <strong>grab_roller</strong> (78 st)</div>
+      </div>
+      <div class="card">
+        <img src="assets/demo_easy_beat_block_hammer.gif" alt="beat_block_hammer PASS"/>
+        <div class="cap"><span class="pill pill-easy">EASY · 30% SR</span> <strong>beat_block_hammer</strong> (106 st)</div>
+      </div>
+      <div class="card">
+        <img src="assets/demo_easy_place_empty_cup.gif" alt="place_empty_cup PASS"/>
+        <div class="cap"><span class="pill pill-easy">EASY · 70% SR</span> <strong>place_empty_cup</strong> (150 st)</div>
+      </div>
+    </div>
+
+    <h2>3. Benchmark Comparison &amp; Architecture</h2>
+    <img class="chart-img" src="assets/01_benchmark_leaderboard.svg" alt="RoboTwin 2.0 Leaderboard Comparison"/>
+    <br/><br/>
+    <img class="chart-img" src="assets/00_architecture.svg" alt="JEPA-Flow-50 Architecture"/>
+    <br/><br/>
+    <img class="chart-img" src="assets/02_training_convergence.svg" alt="Training Convergence"/>
+
+    <footer>
+      JEPA-Flow-50 · MIT License · All 200 live SAPIEN rollout verdicts and stochastic replay audits are archived in <code>benchmarks/01_robotwin_flagship10/</code>.
+    </footer>
+  </div>
+</body>
+</html>

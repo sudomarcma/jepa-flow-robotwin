@@ -1,0 +1,4 @@
+Task: lift_pot
+Config: demo_randomized
+Instruction: unseen
+0.000000

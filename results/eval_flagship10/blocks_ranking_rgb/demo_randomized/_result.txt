@@ -1,0 +1,4 @@
+Task: blocks_ranking_rgb
+Config: demo_randomized
+Instruction: unseen
+0.000000

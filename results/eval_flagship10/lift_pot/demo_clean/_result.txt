@@ -1,0 +1,4 @@
+Task: lift_pot
+Config: demo_clean
+Instruction: seen
+0.500000

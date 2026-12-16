@@ -1,0 +1,91 @@
+{
+  "task": "handover_block",
+  "config": "demo_randomized",
+  "instruction_type": "unseen",
+  "trials": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "elapsed_min": 124.76,
+  "episodes": [
+    {
+      "ep": 1,
+      "seed": 100001,
+      "success": false,
+      "steps": 800,
+      "sec": 1473.3,
+      "instruction": "Grab the red block with the left arm, switch to the right, and place it on the blue pad."
+    },
+    {
+      "ep": 2,
+      "seed": 100002,
+      "success": false,
+      "steps": 800,
+      "sec": 635.1,
+      "instruction": "Pick up the red block with the left arm, transfer it to the right, and place it on the blue pad."
+    },
+    {
+      "ep": 3,
+      "seed": 100003,
+      "success": false,
+      "steps": 800,
+      "sec": 626.5,
+      "instruction": "Grab the red block with the left arm, hand it to the right arm, and put it on the blue pad."
+    },
+    {
+      "ep": 4,
+      "seed": 100004,
+      "success": false,
+      "steps": 800,
+      "sec": 602.3,
+      "instruction": "Grab the red block with the left arm, switch to the right, and place it on the blue pad."
+    },
+    {
+      "ep": 5,
+      "seed": 100005,
+      "success": false,
+      "steps": 800,
+      "sec": 652.8,
+      "instruction": "Grab the red block with the left arm, switch to the right, and place it on the blue pad."
+    },
+    {
+      "ep": 6,
+      "seed": 100006,
+      "success": false,
+      "steps": 800,
+      "sec": 681.3,
+      "instruction": "Grab the red block with the left arm, switch to the right, and place it on the blue pad."
+    },
+    {
+      "ep": 7,
+      "seed": 100007,
+      "success": false,
+      "steps": 800,
+      "sec": 646.2,
+      "instruction": "Grab the red block with the left arm, transfer it to the right arm, and set it on the blue pad."
+    },
+    {
+      "ep": 8,
+      "seed": 100008,
+      "success": false,
+      "steps": 800,
+      "sec": 819.5,
+      "instruction": "Grab the red block with the left arm, hand it to the right arm, and put it on the blue pad."
+    },
+    {
+      "ep": 9,
+      "seed": 100009,
+      "success": false,
+      "steps": 800,
+      "sec": 702.3,
+      "instruction": "Grab the red block with the left arm, hand it to the right arm, and put it on the blue pad."
+    },
+    {
+      "ep": 10,
+      "seed": 100010,
+      "success": false,
+      "steps": 800,
+      "sec": 631.7,
+      "instruction": "Grab the red block using the left arm, then transfer it to the right arm and place it on the blue pad."
+    }
+  ]
+}
