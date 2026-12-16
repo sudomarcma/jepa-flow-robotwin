@@ -8,6 +8,7 @@ All structured benchmark outputs and raw per-episode closed-loop evaluation logs
 - [`01_robotwin_flagship10/summary.json`](01_robotwin_flagship10/summary.json): Aggregated Easy (`demo_clean`) and Hard (`demo_randomized`) metrics across all 10 flagship tasks (`200` live SAPIEN rollouts).
 - [`01_robotwin_flagship10/per_task_results.json`](01_robotwin_flagship10/per_task_results.json): Full per-episode seed, instruction string, step count, wall-clock duration, and pass/fail verdict for every one of the `200` episodes.
 - [`01_robotwin_flagship10/video_replay_audit.txt`](01_robotwin_flagship10/video_replay_audit.txt): Unedited replay verification log auditing which stochastic ODE replays passed vs. missed when rendering showcase videos.
+- [`02_zero_shot_stress_tests/stress_metrics.json`](02_zero_shot_stress_tests/stress_metrics.json): Exact quantitative kinematics & trajectory-divergence metrics across `12` controlled fixed-noise-seed (`torch_seed=1234`) SAPIEN rollouts covering Unseen Conversational Adverb Speed Control (`1.001×` / `1.073×`), In-Flight Counterfactual Motor Reversal (`pre/post cos = +0.423` / `+0.563`, no reversal), and Identical-Scene Semantic Branching (`init_L1 = 0.0`, `mean_div = 2.74 cm`).
 
 ## Evaluation Protocol Fidelity
 

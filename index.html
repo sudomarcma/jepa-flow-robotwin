@@ -48,6 +48,7 @@
     }
     .pill-hard { background: rgba(251,146,60,0.18); color: var(--orange); }
     .pill-easy { background: rgba(56,189,248,0.18); color: var(--accent); }
+    .pill-neg  { background: rgba(248,113,113,0.18); color: #f87171; }
     table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.94rem; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
@@ -78,10 +79,12 @@
     </div>
 
     <div class="links">
+      <a class="btn" href="https://github.com/sudomarcma/jepa-flow-robotwin/releases/tag/v1.0">Download Weights (v1.0)</a>
       <a class="btn" href="docs/TECHNICAL_REPORT.md">Technical Report (EN)</a>
       <a class="btn" href="docs/FAQ_CN.md">中文原理与问答 (FAQ_CN)</a>
       <a class="btn" href="benchmarks/leaderboard.json">Leaderboard JSON</a>
-      <a class="btn" href="benchmarks/01_robotwin_flagship10/summary.json">200-Rollout Raw Summary</a>
+      <a class="btn" href="benchmarks/01_robotwin_flagship10/summary.json">200-Rollout Summary</a>
+      <a class="btn" href="benchmarks/02_zero_shot_stress_tests/stress_metrics.json">Stress-Test JSON</a>
     </div>
 
     <img class="hero-img" src="assets/00_cover_scorecard.svg" alt="JEPA-Flow-50 Cover Scorecard"/>
@@ -123,7 +126,33 @@
       </div>
     </div>
 
-    <h2>3. Horizontal Comparison (10-Task Subset vs. Official 50-Task Leaderboard) &amp; Architecture</h2>
+    <h2>3. Zero-Shot Language-Steering Stress-Test Suite (Controlled Falsification Audit)</h2>
+    <p>Running our exact unmodified <code>ema_step_40000.pt</code> checkpoint under fixed initial scenes and fixed ODE noise (<code>torch_seed=1234</code>, 12 live SAPIEN rollouts) <strong>empirically falsifies</strong> free zero-shot emergence of adverb speed scaling, mid-flight counterfactual motor reversal, and novel same-scene branching under standard 1-task-per-scene RoboTwin imitation — diagnosing <strong>Visual Shortcut Dominance</strong>.</p>
+    <div class="grid-2">
+      <div class="card">
+        <img src="assets/stress1_adverb_speed_place_empty_cup.gif" alt="Adverb speed test on place_empty_cup"/>
+        <div class="cap"><span class="pill pill-neg">FALSIFIED · 1.001×</span> <strong>Adverb Speed — place_empty_cup</strong>: <code>gentle_slow</code> 8.823 cm/s (151 st) vs <code>neutral</code> 8.822 cm/s (144 st) vs <code>urgent_fast</code> 8.835 cm/s (146 st).</div>
+      </div>
+      <div class="card">
+        <img src="assets/stress1_adverb_speed_click_bell.gif" alt="Adverb speed test on click_bell"/>
+        <div class="cap"><span class="pill pill-neg">FALSIFIED · 1.073×</span> <strong>Adverb Speed — click_bell</strong>: <code>neutral</code> (69 st) vs <code>urgent_fast</code> (67 st) differ by only +3.0%; <code>gentle_slow</code> stalls OOD (120 st timeout).</div>
+      </div>
+      <div class="card">
+        <img src="assets/stress2_counterfactual_place_empty_cup.gif" alt="Counterfactual reversal on place_empty_cup"/>
+        <div class="cap"><span class="pill pill-neg">NO REVERSAL · cos +0.423</span> <strong>In-Flight Reversal — place_empty_cup (sw@55)</strong>: Ignores <em>"Stop! Pull back..."</em> (2.19 cm wobble) and completes cup placement (153 st).</div>
+      </div>
+      <div class="card">
+        <img src="assets/stress2_counterfactual_grab_roller.gif" alt="Counterfactual reversal on grab_roller"/>
+        <div class="cap"><span class="pill pill-neg">NO REVERSAL · cos +0.563</span> <strong>In-Flight Reversal — grab_roller (sw@35)</strong>: Ignores <em>"Stop! Release..."</em> (2.21 cm wobble) and finishes bimanual grasp (84 st).</div>
+      </div>
+    </div>
+    <br/>
+    <div class="card">
+      <img src="assets/stress3_identical_scene_branching.gif" alt="Identical-scene branching on stack_blocks_two"/>
+      <div class="cap"><span class="pill pill-neg">VISUAL SHORTCUT · init L1 = 0.0</span> <strong>Identical-Scene Semantic Branching — stack_blocks_two</strong>: Prompting <em>"Grab the green block with the left arm..."</em> still reaches with the right arm for the red block (mean div 2.74 cm, max 10.27 cm phase shift).</div>
+    </div>
+
+    <h2>4. Horizontal Comparison (10-Task Subset vs. Official 50-Task Leaderboard) &amp; Architecture</h2>
     <p><em>Scope Disclosure:</em> Published <code>DP / ACT / DP3 / RDT-1B / pi0</code> averages cover all 50 RoboTwin 2.0 tasks × 100 trials; our <strong>JEPA-Flow-50</strong> benchmark evaluates 10 diverse flagship bimanual tasks × 10 trials per setting (200 live SAPIEN rollouts) under strict zero pixel augmentation.</p>
     <img class="chart-img" src="assets/01_benchmark_leaderboard.svg" alt="RoboTwin 2.0 Leaderboard Comparison"/>
     <br/><br/>
@@ -132,7 +161,7 @@
     <img class="chart-img" src="assets/02_training_convergence.svg" alt="Training Convergence"/>
 
     <footer>
-      JEPA-Flow-50 · MIT License · All 200 live SAPIEN rollout verdicts and stochastic replay audits are archived in <code>benchmarks/01_robotwin_flagship10/</code>.
+      JEPA-Flow-50 · MIT License · All 200 live SAPIEN rollout verdicts, stochastic replay audits, and 12 controlled zero-shot stress-test metrics are archived in <code>benchmarks/</code>.
     </footer>
   </div>
 </body>

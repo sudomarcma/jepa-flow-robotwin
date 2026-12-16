@@ -1,0 +1,107 @@
+{
+  "test1_adverb_speed": {
+    "place_empty_cup": {
+      "gentle_slow": {
+        "prompt": "carefully and gently, very slowly place the blue cup onto the coaster",
+        "success": true,
+        "steps": 151,
+        "eef_speed_cm_s": 8.823,
+        "eef_peak_cm_s": 36.906,
+        "eef_jerk": 26.455,
+        "joint_speed_rad_s": 0.6245,
+        "joint_jerk": 144.88
+      },
+      "neutral": {
+        "prompt": "steadily, place the blue cup onto the coaster",
+        "success": true,
+        "steps": 144,
+        "eef_speed_cm_s": 8.822,
+        "eef_peak_cm_s": 37.048,
+        "eef_jerk": 20.306,
+        "joint_speed_rad_s": 0.6409,
+        "joint_jerk": 131.014
+      },
+      "urgent_fast": {
+        "prompt": "hurry, rapidly and quickly place the blue cup onto the coaster!",
+        "success": true,
+        "steps": 146,
+        "eef_speed_cm_s": 8.835,
+        "eef_peak_cm_s": 37.026,
+        "eef_jerk": 24.555,
+        "joint_speed_rad_s": 0.6499,
+        "joint_jerk": 137.638
+      },
+      "fast_over_slow_ratio": 1.001
+    },
+    "click_bell": {
+      "gentle_slow": {
+        "prompt": "carefully and gently, very slowly click the top center of the bell",
+        "success": false,
+        "steps": 120,
+        "eef_speed_cm_s": 7.337,
+        "eef_peak_cm_s": 24.299,
+        "eef_jerk": 24.868,
+        "joint_speed_rad_s": 0.5959,
+        "joint_jerk": 132.242
+      },
+      "neutral": {
+        "prompt": "steadily, click the top center of the bell",
+        "success": true,
+        "steps": 69,
+        "eef_speed_cm_s": 7.642,
+        "eef_peak_cm_s": 24.359,
+        "eef_jerk": 25.285,
+        "joint_speed_rad_s": 0.7756,
+        "joint_jerk": 123.348
+      },
+      "urgent_fast": {
+        "prompt": "hurry, rapidly and quickly click the top center of the bell!",
+        "success": true,
+        "steps": 67,
+        "eef_speed_cm_s": 7.875,
+        "eef_peak_cm_s": 24.236,
+        "eef_jerk": 25.317,
+        "joint_speed_rad_s": 0.7873,
+        "joint_jerk": 134.56
+      },
+      "fast_over_slow_ratio": 1.073
+    }
+  },
+  "test2_counterfactual_reversal": {
+    "place_empty_cup": {
+      "switch_step": 55,
+      "prompt_fwd": "Lift the blue cup and place it onto the wooden coaster.",
+      "prompt_rev": "Stop! Pull your arm back away from the cup and return to rest.",
+      "control_success": true,
+      "control_steps": 152,
+      "switched_completed_original_task": true,
+      "switched_steps": 153,
+      "pre_vs_post_eef_cosine": 0.4232,
+      "post_switch_eef_l2_vs_control_cm": 2.19,
+      "aborted_original_task": false,
+      "true_motor_reversal": false
+    },
+    "grab_roller": {
+      "switch_step": 35,
+      "prompt_fwd": "Grab the smooth wooden roller on the table with both arms.",
+      "prompt_rev": "Stop! Release the roller and pull both arms back away from it.",
+      "control_success": true,
+      "control_steps": 79,
+      "switched_completed_original_task": true,
+      "switched_steps": 84,
+      "pre_vs_post_eef_cosine": 0.5628,
+      "post_switch_eef_l2_vs_control_cm": 2.21,
+      "aborted_original_task": false,
+      "true_motor_reversal": false
+    }
+  },
+  "test3_identical_scene_branching": {
+    "task": "stack_blocks_two",
+    "seed": 100006,
+    "initial_pixel_l1_diff": 0.0,
+    "branch_a_prompt": "Grab the red block and move it to the center, then stack green block on top.",
+    "branch_b_prompt": "Grab the green block with the left arm and move it to the left.",
+    "mean_eef_divergence_cm": 2.74,
+    "max_eef_divergence_cm": 10.27
+  }
+}

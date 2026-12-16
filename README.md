@@ -23,7 +23,7 @@ Following the open, falsifiable engineering ethos of [`vanwayplus/open_solved_je
 
 This repository releases the full codebase, training dynamics, 200 live SAPIEN closed-loop rollout logs, replay-audited showcase GIFs, and an honest verdict on **what genuinely works** vs. **where the current JEPA setup still breaks**.
 
-> **Read more:** [English Technical Report](docs/TECHNICAL_REPORT.md) · [中文原理与小白全解 (FAQ_CN)](docs/FAQ_CN.md) · [Raw Benchmark Logs](benchmarks/README.md) · [Interactive Project Page](https://sudomarcma.github.io/jepa-flow-robotwin/)
+> **Read more:** [English Technical Report](docs/TECHNICAL_REPORT.md) · [中文原理与小白全解 (FAQ_CN)](docs/FAQ_CN.md) · [Raw Benchmark Logs](benchmarks/README.md) · [Interactive Project Page](https://sudomarcma.github.io/jepa-flow-robotwin/) · [Pretrained Weights (`v1.0`, `ema_step_40000.pt`)](https://github.com/sudomarcma/jepa-flow-robotwin/releases/tag/v1.0)
 
 ---
 
@@ -103,7 +103,52 @@ Evaluated in the official [`RoboTwin-Platform/RoboTwin`](https://github.com/Robo
 
 ---
 
-## 4. Horizontal Comparison vs. Official RoboTwin 2.0 Leaderboard
+## 4. Zero-Shot Language-Steering Stress-Test Suite (Controlled Falsification Audit)
+
+Inspired directly by the two signature stress tests in [`vanwayplus/open_solved_jepa`](https://github.com/vanwayplus/open_solved_jepa), we audited our **exact unmodified 40k-step checkpoint (`ema_step_40000.pt`)** across **12 controlled SAPIEN rollouts** (`src/stress_tests.py`, zero retraining, **identical initial scene seed** and **fixed ODE Gaussian noise `torch_seed=1234`** so any trajectory difference is 100% causally attributable to language). Full JSON logs live in [`benchmarks/02_zero_shot_stress_tests/stress_metrics.json`](benchmarks/02_zero_shot_stress_tests/stress_metrics.json).
+
+> **Headline Finding — All 3 Zero-Shot Steering Claims Are Empirically FALSIFIED Under Standard RoboTwin Imitation:**
+> Without explicit multi-stride speed data, synthetic counterfactual reversal (`nll_rev`), or multi-goal same-scene training, a frozen `V-JEPA 2 + Flan-T5 + FLARE + Flow` policy exhibits **Visual Shortcut Dominance**: because every RoboTwin 2.0 task has a unique tabletop object layout, the visual + proprioceptive tokens alone uniquely identify the canonical trajectory (`flow_mse = 0.00071`), causing the policy to largely ignore unseen speed adverbs, mid-flight `"Stop! Pull back"` commands, and alternative same-scene object instructions.
+
+### 4.1 Test A: Zero-Shot Unseen Conversational Adverb Speed & Smoothness Control
+
+| Task (Fixed Scene & ODE Noise) | `gentle_slow` (*"carefully and gently, very slowly..."*) | `neutral` (*"steadily, ..."*) | `urgent_fast` (*"hurry, rapidly and quickly...!"*) | `fast / slow` EEF Ratio | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `place_empty_cup` (seed `100002`) | PASS (`151` st) · `8.823 cm/s` · jerk `26.5` | PASS (`144` st) · `8.822 cm/s` · jerk `20.3` | PASS (`146` st) · `8.835 cm/s` · jerk `24.6` | **`1.001×`** | **No speed control** (flat) |
+| `click_bell` (seed `100008`) | FAIL (`120` st stall) · `7.337 cm/s` · jerk `24.9` | PASS (`69` st) · `7.642 cm/s` · jerk `25.3` | PASS (`67` st) · `7.875 cm/s` · jerk `25.3` | **`1.073×`** | **OOD hesitation only** (`neutral` vs `fast`: `+3.0%`) |
+
+| `place_empty_cup` — 3-Way Adverb Control (`1.001×`, Flat) | `click_bell` — 3-Way Adverb Control (`1.073×`, Slow OOD Stall) |
+| :---: | :---: |
+| <img src="assets/stress1_adverb_speed_place_empty_cup.gif" width="440" alt="Adverb speed test on place_empty_cup"/> | <img src="assets/stress1_adverb_speed_click_bell.gif" width="440" alt="Adverb speed test on click_bell"/> |
+
+### 4.2 Test B: In-Flight Counterfactual Motor Reversal (Live Mid-Episode Prompt Switch)
+
+At step $t_{\text{sw}}$, the live instruction switches mid-approach to an unseen counterfactual abort command (*"Stop! Pull your arm back away..."*) and the action queue is immediately flushed to force instant replanning against an unswitched control rollout:
+
+| Task (Switch Step) | Control (No Switch) | Switched (`Stop! Pull back...`) | Pre vs. Post EEF Cosine (Reversal `< -0.2`) | Post-Switch L2 vs. Control | Aborted Task? | True Motor Reversal? |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `place_empty_cup` (`t_sw = 55`) | PASS (`152` st) | **Still PASS (`153` st)** | **`+0.4232`** (continued fwd) | `2.19 cm` | **No** | **No** |
+| `grab_roller` (`t_sw = 35`) | PASS (`79` st) | **Still PASS (`84` st)** | **`+0.5628`** (continued fwd) | `2.21 cm` | **No** | **No** |
+
+| `place_empty_cup` — Mid-Flight Switch `@t=55` (Ignores `"Stop!"`) | `grab_roller` — Mid-Flight Switch `@t=35` (Ignores `"Stop!"`) |
+| :---: | :---: |
+| <img src="assets/stress2_counterfactual_place_empty_cup.gif" width="440" alt="Counterfactual reversal test on place_empty_cup"/> | <img src="assets/stress2_counterfactual_grab_roller.gif" width="440" alt="Counterfactual reversal test on grab_roller"/> |
+
+### 4.3 Test C: Identical-Scene Semantic Branching (`stack_blocks_two`, `init L1 = 0.000000`)
+
+Starting from the **pixel-identical initial frame** (`initial_pixel_l1_diff = 0.000000`, seed `100006`) with identical ODE noise, we prompt Branch A (*"Grab the red block and move it to the center, then stack green block on top."*) vs. Branch B (*"Grab the green block with the left arm and move it to the left."*):
+
+- **Result**: `mean_eef_divergence = 2.74 cm`, `max_eef_divergence = 10.27 cm` (phase/angle drift only). Visually, **both branches still reach with the right arm for the red block**, confirming that single-behavior-per-scene datasets allow visual layout to completely dominate language conditioning.
+
+<p align="center">
+  <img src="assets/stress3_identical_scene_branching.gif" width="620" alt="Identical scene semantic branching on stack_blocks_two"/>
+</p>
+
+> **Why This Negative Result Matters:** It directly isolates the boundary between **visual-motor transfer** (which works well: `48%` Easy / `30%` zero-aug Hard on `place_empty_cup` & `click_bell`) and **language-steerable counterfactual control** (which does **not** emerge spontaneously from frozen V-JEPA 2 + Flan-T5 + FLARE alone). It empirically validates why `vanwayplus/open_solved_jepa` required explicit `nll_rev` reverse-trajectory supervision and multi-goal shared-scene environments (like LIBERO-Goal) rather than relying on passive zero-shot emergence.
+
+---
+
+## 5. Horizontal Comparison vs. Official RoboTwin 2.0 Leaderboard
 
 <p align="center">
   <img src="assets/01_benchmark_leaderboard.svg" width="100%" alt="RoboTwin 2.0 Benchmark Comparison"/>
@@ -123,34 +168,38 @@ Evaluated in the official [`RoboTwin-Platform/RoboTwin`](https://github.com/Robo
 
 ---
 
-## 5. Conclusions & Honest Limitations
+## 6. Conclusions & Honest Limitations
 
 ### What This Experiment Confirms
 1. **Human-Video JEPA Representations Transfer Directly to High-Frequency Bimanual Control**: Replacing Meta's 16 s/step single-arm MPC with a compact `93.1M` 1D-RoPE DiT Flow + FLARE head lets a single unified 50-task checkpoint train in **73 minutes on 1× A100** and solve **10/10 diverse dual-arm tasks** on `demo_clean` (**`48.0%` Easy mean**, rivaling 3B $\pi_0$'s `46.4%`).
 2. **Real Zero-Augmentation Domain-Randomization Resistance Exists**: Without a single color, background, or lighting augmentation during training, `JEPA-Flow-50` hits **`30%` Hard SR on both `place_empty_cup` and `click_bell`** (`6.0%` 10-task mean — 10× `DP`, 3.5× `ACT`, and ahead of 3D-pointcloud `DP3`), visually confirmed to ignore dense unseen clutter and textured tables.
 
 ### Honest Limitations & What Is NOT Solved Yet
-1. **Not Yet Full 50-Task × 100-Trial Coverage**: Our 10-task × 10-trial evaluation (`200` rollouts) has higher per-task statistical variance (±10% per trial) and does not yet cover all 50 RoboTwin 2.0 tasks.
-2. **Hard-Mode Collapse on Precision Multi-Stage Bimanual Tasks (`0/10`)**: On `handover_block`, `stack_blocks_two`, `open_laptop`, `beat_block_hammer`, `lift_pot`, `grab_roller`, `place_dual_shoes`, and `blocks_ranking_rgb`, Hard SR drops to **`0.0%`**. This directly refutes any "completely solved JEPA" hype: a completely frozen `256px → 8×8` spatial grid with zero input perturbation cannot yet handle ±3 cm tabletop height shifts and heavy clutter on sub-centimeter dual-arm handoffs.
-3. **Missing `-FLARE` Controlled Ablation**: Although `FLARE` converged cleanly (`cos = 0.9912`), we have not yet trained a matched `flare_weight = 0.0` twin on the same cache to isolate how many percentage points came from FLARE vs. frozen `V-JEPA 2` alone.
-4. **Stochastic ODE Replay Variance**: Because Rectified Flow samples fresh Gaussian noise $\epsilon \sim \mathcal{N}(0, I)$ per rollout, 5 of the 12 re-rendered best-seed replays missed on their single replay attempt; only the **7 independently replay-verified `PASS` GIFs** are showcased above, with every verdict audited in [`benchmarks/01_robotwin_flagship10/video_replay_audit.txt`](benchmarks/01_robotwin_flagship10/video_replay_audit.txt).
+1. **Visual Shortcut Dominance — Zero-Shot Adverb Speed & Mid-Flight Reversal Do NOT Emerge Free**: Our 12-rollout controlled stress-test audit (Section 4) proves that training purely on uniform-speed, 1-task-per-scene `demo_clean` yields flat adverb speed ratios (`1.001×` / `1.073×`), fails to abort or reverse on mid-flight `"Stop! Pull back"` prompts (`cos = +0.42` / `+0.56`, `2.2 cm` wobble), and ignores alternative same-scene object goals (`stack_blocks_two`).
+2. **Not Yet Full 50-Task × 100-Trial Coverage**: Our 10-task × 10-trial evaluation (`200` rollouts) has higher per-task statistical variance (±10% per trial) and does not yet cover all 50 RoboTwin 2.0 tasks.
+3. **Hard-Mode Collapse on Precision Multi-Stage Bimanual Tasks (`0/10`)**: On `handover_block`, `stack_blocks_two`, `open_laptop`, `beat_block_hammer`, `lift_pot`, `grab_roller`, `place_dual_shoes`, and `blocks_ranking_rgb`, Hard SR drops to **`0.0%`**. This directly refutes any "completely solved JEPA" hype: a completely frozen `256px → 8×8` spatial grid with zero input perturbation cannot yet handle ±3 cm tabletop height shifts and heavy clutter on sub-centimeter dual-arm handoffs.
+4. **Missing `-FLARE` Controlled Ablation**: Although `FLARE` converged cleanly (`cos = 0.9912`), we have not yet trained a matched `flare_weight = 0.0` twin on the same cache to isolate how many percentage points came from FLARE vs. frozen `V-JEPA 2` alone.
+5. **Stochastic ODE Replay Variance**: Because Rectified Flow samples fresh Gaussian noise $\epsilon \sim \mathcal{N}(0, I)$ per rollout, 5 of the 12 re-rendered best-seed replays missed on their single replay attempt; only the **7 independently replay-verified `PASS` GIFs** are showcased above, with every verdict audited in [`benchmarks/01_robotwin_flagship10/video_replay_audit.txt`](benchmarks/01_robotwin_flagship10/video_replay_audit.txt).
 
-### Next Steps for v2 (Targeting Hard > 20%)
+### Next Steps for v2 (Targeting Hard > 20% + True Language Steering)
 - Unfreeze the top 2 blocks of `V-JEPA 2` with lightweight LoRA (`rank = 16`) + standard color/lighting/cutout augmentation.
 - Increase head-camera spatial resolution (`384px` / `12×12` grid or dense-loss `V-JEPA 2.1`).
+- Break Visual Shortcut Dominance by mixing **multi-stride speed-conditioned demos**, **time-reversed counterfactual (`nll_rev`) trajectories**, and **multi-goal shared-scene episodes** into training.
 - Run a paired `flare_weight = 0.0` control checkpoint on the exact same 10-task suite to isolate FLARE's causal effect.
 
 ---
 
-## 6. Quickstart & Reproducibility
+## 7. Quickstart & Reproducibility
 
 ```bash
 # 1. Install training dependencies
 pip install -r requirements.txt
 
-# 2. Download official RoboTwin 2.0 LeRobot v2.1 (all 50 tasks x 50 demo_clean = 2.4 GB),
-#    extract frozen V-JEPA 2 int8 mmap (~85 min), and train 40k steps (~73 min on 1x A100):
-bash scripts/run_pipeline.sh
+# 2. Download pretrained 40k-step EMA checkpoint (355 MB, GitHub Release v1.0)
+#    OR train from scratch via bash scripts/run_pipeline.sh (~85 min extract + 73 min train on 1x A100):
+mkdir -p checkpoints
+curl -fSL https://github.com/sudomarcma/jepa-flow-robotwin/releases/download/v1.0/ema_step_40000.pt \
+  -o checkpoints/ema_step_40000.pt
 
 # 3. Install headless Vulkan + SAPIEN 3.0 + MPLib 0.2.1 (Python 3.10, no CuRobo):
 bash scripts/setup_eval_env.sh
@@ -162,7 +211,12 @@ python src/eval_robotwin.py \
   --configs demo_clean,demo_randomized \
   --trials 10 --exec_steps 8 --ode_steps 10 --cfg_scale 1.5
 
-# 5. Replay & record best verified PASS rollouts + rebuild SVG assets:
+# 5. Run the 12-rollout Zero-Shot Stress-Test Suite (Adverb Speed, Counterfactual Reversal, Branching):
+python src/stress_tests.py \
+  --ckpt checkpoints/ema_step_40000.pt \
+  --out_dir results/stress_tests
+
+# 6. Replay & record best verified PASS rollouts + rebuild SVG assets:
 python src/record_best_videos.py --eval_dir results/eval_flagship10 --ckpt checkpoints/ema_step_40000.pt
 python scripts/build_repo_assets.py
 ```
