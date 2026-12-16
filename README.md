@@ -1,4 +1,4 @@
-# JEPA-Flow-50: Frozen Human-Video V-JEPA 2 World Model + Asymmetric FLARE Flow Matching on RoboTwin 2.0
+# JEPA-Flow-50: Independent Bimanual Verification of the "Solved JEPA" Claim on RoboTwin 2.0
 
 <p align="center">
   <img src="assets/badges/backbone.svg" alt="Backbone"/>
@@ -13,67 +13,62 @@
   <img src="assets/00_cover_scorecard.svg" width="100%" alt="JEPA-Flow-50 Cover Scorecard"/>
 </p>
 
-**Can a frozen self-supervised world model trained exclusively on 1M+ hours of human internet video (`Meta V-JEPA 2`, zero robot or simulator data) drive high-frequency 14-DoF bimanual manipulation—and resist 5-axis visual domain randomization with ZERO pixel augmentation?**
+## 0. Background & Why We Built This Reproduction
 
-Instead of Meta `V-JEPA 2-AC`'s slow single-arm latent MPC (~16 seconds per action step), **JEPA-Flow-50** pairs a frozen **`facebook/vjepa2-vitl-fpc64-256`** video encoder (fed with free **2-frame temporal tubelets `[t-2, t]`** across 3 cameras → 96 dense 2D spatial tokens) and frozen **`google/flan-t5-base`** with a compact **93.1M-parameter 12-layer 1D-RoPE DiT Rectified Flow Matching policy** guided by **asymmetric FLARE future-latent world prediction**.
+On **December 13, 2026**, **Junhan Sun (`@DavidSunok47`)** posted a viral claim on X/Twitter—*"I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it."*—drawing a `👀` reply from **Yann LeCun**, while in community discussions pointing directly to **RoboTwin bimanual manipulation** (specifically mentioning `handover_block` expert trajectories, zero-shot sim-to-real transfer, and small-scale JEPA world-model policies).
 
-Trained as **one single unified 50-task checkpoint** on official `RoboTwin 2.0` clean demonstrations (`50 demo_clean / task × 50 tasks = 2,500 demos, 548,893 frames`, **zero color/lighting/background augmentation**) in **73 minutes on 1× NVIDIA A100-40GB**:
+Following the open, falsifiable engineering ethos of [`vanwayplus/open_solved_jepa`](https://github.com/vanwayplus/open_solved_jepa)—which audited the single-arm LIBERO claims—we asked a harder, more practical question:
 
-- **Easy (`demo_clean`, seen instructions)**: **`48.0%`** (`48/100` across 10 diverse flagship bimanual tasks; **10/10 tasks solved**, reaching **90%** on `click_bell` and `grab_roller`, **70%** on `place_empty_cup`, **60%** on `open_laptop`, **50%** on `stack_blocks_two` and `lift_pot`).
-- **Hard (`demo_randomized`, 5-axis DR + unseen instructions, ZERO pixel augmentation)**: **`6.0%`** (`6/100`) — **10×** from-scratch 2D Diffusion Policy (`0.6%`), **3.5×** ACT (`1.7%`), and ahead of 3D-pointcloud DP3 (`5.0%`), with **`30%`** zero-augmentation survival on both `place_empty_cup` and `click_bell` under heavy tabletop clutter, unseen wood/fabric textures, random lighting, and unseen paraphrased instructions.
-- **Honest Failure Boundary**: Multi-stage precision bimanual tasks (`handover_block`, `stack_blocks_two`, `open_laptop`, `beat_block_hammer`) drop to `0%` under Hard 5-axis DR + ±3 cm table height shift, pinpointing frozen `256px → 8×8` spatial resolution and zero visual perturbation as the exact bottlenecks for v2.
+> **Moving beyond toy single-arm benchmarks and Meta `V-JEPA 2-AC`'s unusable ~16 s/step latent MPC: if we actually test the JEPA world-model thesis on the official mainstream bimanual benchmark (`RoboTwin 2.0`, 14-DoF `Aloha-AgileX`), can a frozen human-video JEPA backbone (`Meta V-JEPA 2 ViT-L`, 1M+ hrs of human video, zero robot/sim data) + future-latent world prediction (`FLARE`) + compact `93.1M` Flow Matching policy learn all 50 dual-arm tasks in ONE unified checkpoint and survive 5-axis domain randomization with ZERO visual pixel augmentation?**
 
-> **Read more:** [English Technical Report](docs/TECHNICAL_REPORT.md) · [中文原理与小白全解 (FAQ_CN)](docs/FAQ_CN.md) · [Raw Benchmark Logs](benchmarks/README.md)
+This repository releases the full codebase, training dynamics, 200 live SAPIEN closed-loop rollout logs, replay-audited showcase GIFs, and an honest verdict on **what genuinely works** vs. **where the current JEPA setup still breaks**.
 
----
-
-## 1. Live 3D SAPIEN Bimanual Demonstrations (100% Replay-Verified PASS)
-
-All animated GIFs below are **real, unedited closed-loop SAPIEN rollouts** from the single 50-task checkpoint `ema_step_40000.pt` (`exec_steps=8`, `10-step ODE`, `cfg_scale=1.5`). Every GIF shown here was independently verified as `PASS` during video recording (see [`benchmarks/01_robotwin_flagship10/video_replay_audit.txt`](benchmarks/01_robotwin_flagship10/video_replay_audit.txt)).
-
-### 1.1 Zero-Augmentation Hard 5-Axis Domain Randomization Passes (`demo_randomized`)
-
-> The policy **only ever saw solid white tables (`demo_clean`) during training**. Under `demo_randomized`, RoboTwin 2.0 replaces the table with unseen striped wood/fabric textures, adds dense distractor clutter (mallet, pink box, coffee carton, floral plate, TV remote, fork, scanner), randomizes lighting & table height (`±3 cm`), and rewrites the English instruction (`unseen`).
-
-| `place_empty_cup` — Hard 5-Axis DR (**133 steps PASS**, 30% Hard SR) | `click_bell` — Hard 5-Axis DR (**63 steps PASS**, 30% Hard SR) |
-| :---: | :---: |
-| <img src="assets/demo_hard_place_empty_cup.gif" width="420" alt="place_empty_cup Hard PASS"/> | <img src="assets/demo_hard_click_bell.gif" width="420" alt="click_bell Hard PASS"/> |
-| *Ignores mallet, pink container, coffee box & floral plate on dark-green striped wood to pick blue cup onto coaster.* | *Ignores TV remote, fork, pen & scanner on dark olive cloth to tap the exact top center of the metallic bell.* |
-
-### 1.2 Multi-Task Easy Bimanual Coordination Passes (`demo_clean`, Single Unified Checkpoint)
-
-| `stack_blocks_two` (**287 st PASS**, 50% SR) | `open_laptop` (**82 st PASS**, 60% SR) | `grab_roller` (**78 st PASS**, 90% SR) |
-| :---: | :---: | :---: |
-| <img src="assets/demo_easy_stack_blocks_two.gif" width="280" alt="stack_blocks_two PASS"/> | <img src="assets/demo_easy_open_laptop.gif" width="280" alt="open_laptop PASS"/> | <img src="assets/demo_easy_grab_roller.gif" width="280" alt="grab_roller PASS"/> |
-
-| `beat_block_hammer` (**106 st PASS**, 30% SR) | `place_empty_cup` (**150 st PASS**, 70% SR) |
-| :---: | :---: |
-| <img src="assets/demo_easy_beat_block_hammer.gif" width="320" alt="beat_block_hammer PASS"/> | <img src="assets/demo_easy_place_empty_cup.gif" width="320" alt="place_empty_cup PASS"/> |
+> **Read more:** [English Technical Report](docs/TECHNICAL_REPORT.md) · [中文原理与小白全解 (FAQ_CN)](docs/FAQ_CN.md) · [Raw Benchmark Logs](benchmarks/README.md) · [Interactive Project Page](https://sudomarcma.github.io/jepa-flow-robotwin/)
 
 ---
 
-## 2. Head-to-Head Benchmark Summary (`RoboTwin 2.0`, 200 Live Rollouts)
+## 1. Model Architecture (`JEPA-Flow-50`)
 
 <p align="center">
-  <img src="assets/01_benchmark_leaderboard.svg" width="100%" alt="RoboTwin 2.0 Benchmark Leaderboard"/>
+  <img src="assets/00_architecture.svg" width="100%" alt="JEPA-Flow-50 Architecture"/>
 </p>
 
-### 2.1 Reference Comparison vs. Published RoboTwin 2.0 Leaderboard
+Rather than training a 3B Vision-Language-Action (VLA) model end-to-end or running slow latent CEM MPC (`~16 s/step`), **JEPA-Flow-50** (~507M total, **only 93.1M trainable** — ~1/6 the scale of $\pi_0$) combines four tightly coupled components:
 
-> **Scope Transparency**: Official `DP / ACT / DP3 / RDT-1B / pi0` rows are published 50-task × 100-trial averages from the [RoboTwin 2.0 paper/leaderboard](https://robotwin-platform.github.io/leaderboard). Our `JEPA-Flow-50` row is evaluated on **10 diverse flagship bimanual tasks × 10 trials per setting (`200` live SAPIEN rollouts)** using official `demo_clean.yml`, `demo_randomized.yml`, and `_eval_step_limit.yml`.
+| Module | Specification | Params | Status | Role |
+| :--- | :--- | :---: | :---: | :--- |
+| **Visual World-Model Backbone** | Meta `facebook/vjepa2-vitl-fpc64-256` (`ViT-L/16`, 3D-RoPE, SDPA) | 304.0M | Frozen | **2-frame temporal tubelet `[t-2, t]`** across 3 views (`cam_high`, `cam_left_wrist`, `cam_right_wrist`) gives free motion/velocity cues at zero extra FLOPs; preserves 2D spatial layout (`8×8 + 4×4 + 4×4 = 96` spatial tokens, no global avg-pooling) |
+| **Language Encoder** | `google/flan-t5-base` (Encoder-only) | 110.0M | Frozen | Token-level `[32, 768]` semantic features handling all 2,413 instructions & unseen Hard-mode paraphrases |
+| **Multi-View PreFusion & Proprio** | 2-layer `RMSNorm + QK-Norm + SwiGLU` self-attention + 28D `[q_t, dq_t]` MLP + 5% feature dropout | ~4.2M | **Trainable** | Exchanges 3D stereo correspondences across head & wrist cameras before action denoising |
+| **Asymmetric DiT Flow + FLARE** | 12-layer `AdaLN-Zero DiT` (`D=512, H=8, 1D-RoPE, Cross-KV Cache`) + 6 `[FUTURE]` world tokens | **~88.9M** | **Trainable** | **Asymmetric attention mask**: 6 clean `[FUTURE]` tokens ($\tau=1$, blocked from noisy actions) predict real `t+8` V-JEPA 2 spatial latents (**FLARE**); 16 `1D-RoPE` `[ACTION]` tokens attend directly to `[FUTURE]` at every layer to generate 16-step × 14-DoF `qpos` chunks via **10-step Euler ODE (~25 ms/chunk)** with **Language CFG (`scale=1.5`)** |
 
-| Model | Total / Trainable Scale | Pretraining / Vision Prior | Easy (`clean2clean`) | Hard (`clean2random`) | Eval Scope |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| **DP** (2D Diffusion) | ~100M / ~100M | Trained from scratch | 28.0% | 0.6% | 50 tasks × 100 trials (official) |
-| **ACT** (Chunking) | ~80M / ~80M | Trained from scratch | 29.7% | 1.7% | 50 tasks × 100 trials (official) |
-| **DP3** (3D Point Cloud) | ~100M / ~100M | Trained from scratch (3D PCD) | **55.2%** | 5.0% | 50 tasks × 100 trials (official) |
-| **RDT-1B** | 1.2B / 1.2B | Robotics Diffusion VLA | 34.5% | 13.7% | 50 tasks × 100 trials (official) |
-| **$\pi_0$ (Pi0)** | 3.0B / 3.0B | PaliGemma VLM + Flow VLA | 46.4% | **16.3%** | 50 tasks × 100 trials (official) |
-| **JEPA-Flow-50 (Ours)** | **507M / 93.1M** | **Frozen V-JEPA 2 (1M+ hr human video) + FLARE, 0 pixel aug** | **48.0%** | **6.0%** | **10 flagship tasks × 10 trials** |
+---
 
-### 2.2 Full 10-Task Breakdown (Single Unified 50-Task Checkpoint `ema_step_40000.pt`)
+## 2. Training Methodology & A100 Efficiency
 
-| Task (`RoboTwin 2.0`) | `step_lim` | Easy (`demo_clean`) | Best Pass Steps | Hard (`demo_randomized`) | Best Pass Steps |
+<p align="center">
+  <img src="assets/02_training_convergence.svg" width="100%" alt="JEPA-Flow-50 40k-Step Training Convergence"/>
+</p>
+
+- **Official Dataset (Strict Zero-Augmentation Protocol)**:
+  - Source: [`TianxingChen/RoboTwin2.0`](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0) (`RoboTwin_lerobot_v21.zip`, 2.40 GB) — **all 50 bimanual tasks × 50 `demo_clean` trajectories = 2,500 demos, 548,893 frames (15 fps), 2,413 English instructions**.
+  - **Zero visual pixel augmentation**: No color jitter, random background compositing, or lighting perturbation during training. Any Hard-mode survival comes purely from `V-JEPA 2`'s human-video representation invariance + `FLARE` alignment.
+- **Two-Stage Single-A100 Pipeline (`NVIDIA A100-SXM4-40GB`)**:
+  1. **Stage 1 — Threaded Offline Feature Extraction (~85 min)**: 4-thread background MP4 decoding + frozen `V-JEPA 2` (`~101` multi-view frames/sec, 100% GPU util). Compressed via per-token symmetric `int8` quantization (`>0.9999` cosine fidelity) into a **50.35 GB `mmap`** cached directly in the VM's 83 GB RAM.
+  2. **Stage 2 — 40,000-Step Unified Training (73 min)**: `batch_size = 256` (`10.24M` frame-samples ≈ `18.6` epochs over all 50 tasks), `BF16 + TF32 + torch.compile`, `AdamW` (`lr = 3e-4 → 1e-5` cosine, 1k warmup, `wd = 0.05`), `EMA (0.999)`, $\pi_0$-style $\text{Beta}(1.5, 1.0)$ flow noise sampling, `10%` language CFG dropout, and `FLARE` weight `0.2`.
+- **Training Convergence**:
+  - Rectified Flow MSE: `1.18171` (step 100) → `0.00816` (step 3.9k) → `0.00274` (step 17.7k) → **`0.00071`** (step 40k).
+  - FLARE `t+8` V-JEPA cosine similarity: `0.5198` → **`0.9912`** (`flare_loss: 0.4061 → 0.0088`).
+
+---
+
+## 3. Live 3D SAPIEN Results & Verified Demonstrations (`200` Rollouts)
+
+Evaluated in the official [`RoboTwin-Platform/RoboTwin`](https://github.com/RoboTwin-Platform/RoboTwin) simulator (`SAPIEN 3.0.0b1`, `MPLib 0.2.1`, hardware NVIDIA Vulkan headless rendering, official `demo_clean.yml`, `demo_randomized.yml`, and `_eval_step_limit.yml`) using the **single 50-task checkpoint `ema_step_40000.pt`** (`exec_steps=8`, `ode_steps=10`, `cfg_scale=1.5`).
+
+### 3.1 Live 10-Task Breakdown (10 Easy + 10 Hard = 20 Rollouts / Task)
+
+| Task (`RoboTwin 2.0`) | `step_lim` | **Easy (`demo_clean`, seen)** | Best Pass Steps | **Hard (`demo_randomized`, 5-axis DR)** | Best Pass Steps |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `click_bell` | 400 | **90.0%** (9/10) | 47 | **30.0%** (3/10) | 63 |
 | `grab_roller` | 400 | **90.0%** (9/10) | 85 | 0.0% (0/10) | — |
@@ -87,93 +82,93 @@ All animated GIFs below are **real, unedited closed-loop SAPIEN rollouts** from 
 | `blocks_ranking_rgb` | 1200 | **10.0%** (1/10) | 486 | 0.0% (0/10) | — |
 | **10-Task Mean / Total** | — | **`48.00%` (48/100)** | — | **`6.00%` (6/100)** | — |
 
+### 3.2 Zero-Augmentation Hard 5-Axis Domain Randomization Demos (100% Replay-Verified PASS)
+
+> The model **only ever saw solid white tables during training**. Under `demo_randomized`, RoboTwin 2.0 swaps in unseen wood/cloth textures, dense random clutter, lighting shifts, ±3 cm table-height shifts, and unseen paraphrased instructions.
+
+| `place_empty_cup` — Hard 5-Axis DR (**133 st PASS**, 30% Hard SR) | `click_bell` — Hard 5-Axis DR (**63 st PASS**, 30% Hard SR) |
+| :---: | :---: |
+| <img src="assets/demo_hard_place_empty_cup.gif" width="420" alt="place_empty_cup Hard PASS"/> | <img src="assets/demo_hard_click_bell.gif" width="420" alt="click_bell Hard PASS"/> |
+| *Ignores mallet, pink box, coffee carton & floral plate on striped green wood to place blue cup onto coaster.* | *Ignores TV remote, fork, pen & scanner on dark olive cloth to tap the exact top center of the metallic bell.* |
+
+### 3.3 Multi-Task Easy Bimanual Coordination Demos (Single Unified 50-Task Checkpoint)
+
+| `stack_blocks_two` (**287 st PASS**, 50% SR) | `open_laptop` (**82 st PASS**, 60% SR) | `grab_roller` (**78 st PASS**, 90% SR) |
+| :---: | :---: | :---: |
+| <img src="assets/demo_easy_stack_blocks_two.gif" width="280" alt="stack_blocks_two PASS"/> | <img src="assets/demo_easy_open_laptop.gif" width="280" alt="open_laptop PASS"/> | <img src="assets/demo_easy_grab_roller.gif" width="280" alt="grab_roller PASS"/> |
+
+| `beat_block_hammer` (**106 st PASS**, 30% SR) | `place_empty_cup` (**150 st PASS**, 70% SR) |
+| :---: | :---: |
+| <img src="assets/demo_easy_beat_block_hammer.gif" width="320" alt="beat_block_hammer PASS"/> | <img src="assets/demo_easy_place_empty_cup.gif" width="320" alt="place_empty_cup PASS"/> |
+
 ---
 
-## 3. Architecture & Training Dynamics
+## 4. Horizontal Comparison vs. Official RoboTwin 2.0 Leaderboard
 
 <p align="center">
-  <img src="assets/00_architecture.svg" width="100%" alt="JEPA-Flow-50 Architecture"/>
+  <img src="assets/01_benchmark_leaderboard.svg" width="100%" alt="RoboTwin 2.0 Benchmark Comparison"/>
 </p>
 
-### Key Design Choices
-1. **Free Temporal Velocity via 2-Frame Tubelets (`[t-2, t]`)**: Because `V-JEPA 2` uses `tubelet_size = 2`, feeding `[frame_{t-2}, frame_t]` produces the exact same token count as duplicating a single frame—zero extra FLOPs while exposing real motion dynamics to the ViT-L.
-2. **Dense 2D Spatial Preservation (No Global Pooling)**: Retains `8×8` (`head`) + `4×4` (`left_wrist`) + `4×4` (`right_wrist`) = **96 spatial tokens** with camera ID & 2D positional embeddings fused by 2 layers of multi-view `PreFusion` self-attention.
-3. **Asymmetric World-Model-Guided DiT (`FLARE → Flow`)**: Six learnable `[FUTURE]` tokens run under clean conditioning ($\tau=1$, masked from noisy actions) to predict the actual $t+8$ V-JEPA 2 spatial state (`head 2×2` quadrants + L/R wrist means), while the 16 `1D-RoPE` `[ACTION]` tokens attend directly to `[FUTURE]` at every layer.
-4. **High-Throughput `int8` Feature Caching + Modern LLM/DiT Recipe**: Per-token symmetric `int8` mmap (`50.35 GB`, >0.9999 cosine fidelity) streams at RAM speed into `BF16 + TF32 + torch.compile`, `RMSNorm + QK-Norm + SwiGLU + AdaLN-Zero`, $\pi_0$-style $\text{Beta}(1.5, 1.0)$ flow sampling, Cross-Attention KV caching, and **10% Language CFG** (`cfg_scale=1.5`).
+> **IMPORTANT SCOPE DISCLOSURE (NOT THE FULL 50-TASK BENCHMARK):**
+> The official baseline numbers below (`DP`, `ACT`, `DP3`, `RDT-1B`, `pi0`) are published averages over **all 50 RoboTwin 2.0 tasks × 100 trials (`10,000` rollouts)**. Due to single-A100 SAPIEN `TOPP`/PhysX compute limits, our **JEPA-Flow-50** numbers are evaluated on a **10-task flagship subset × 10 trials per setting (`200` rollouts)**. Treat this table as a **directional scale-vs-robustness reference**, not a full 50-task apples-to-apples leaderboard entry.
 
-<p align="center">
-  <img src="assets/02_training_convergence.svg" width="100%" alt="Training Convergence Curve"/>
-</p>
+| Model | Total / Trainable Scale | Vision / Pretraining Prior | Easy (`clean2clean`) | Hard (`clean2random`) | Evaluation Scope |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **DP** (2D Diffusion) | ~100M / ~100M | Trained from scratch | 28.0% | 0.6% | 50 tasks × 100 trials (official) |
+| **ACT** (Chunking) | ~80M / ~80M | Trained from scratch | 29.7% | 1.7% | 50 tasks × 100 trials (official) |
+| **DP3** (3D Point Cloud) | ~100M / ~100M | Trained from scratch (3D PCD) | **55.2%** | 5.0% | 50 tasks × 100 trials (official) |
+| **RDT-1B** | 1.2B / 1.2B | Pretrained Robotics Diffusion VLA | 34.5% | 13.7% | 50 tasks × 100 trials (official) |
+| **$\pi_0$ (Pi0)** | 3.0B / 3.0B | PaliGemma 3B VLM + Flow VLA | 46.4% | **16.3%** | 50 tasks × 100 trials (official) |
+| **JEPA-Flow-50 (Ours)** | **507M / 93.1M** | **Frozen V-JEPA 2 (1M+ hr human video) + FLARE, 0 pixel aug** | **48.0%** | **6.0%** | **10 flagship tasks × 10 trials (200 rollouts)** |
 
 ---
 
-## 4. Repository Structure
+## 5. Conclusions & Honest Limitations
 
-```text
-jepa_flow_robotwin/
-├── README.md                                 # Project overview, GIF demos & benchmark scorecard
-├── index.html                                # GitHub Pages interactive showcase
-├── LICENSE                                   # MIT License
-├── requirements.txt                          # Core & RoboTwin 2.0 (Python 3.10) dependencies
-├── assets/                                   # Scorecard/architecture/chart SVGs, badges & 7 verified PASS GIFs
-├── benchmarks/
-│   ├── README.md                             # Protocol & audit documentation
-│   ├── leaderboard.json                      # Canonical comparison vs. RoboTwin 2.0 official baselines
-│   └── 01_robotwin_flagship10/               # Full 200-episode per-task logs & video replay audit
-├── docs/
-│   ├── TECHNICAL_REPORT.md                   # Detailed methodology, math, forensics & v2 roadmap
-│   └── FAQ_CN.md                             # Beginner-friendly Chinese walkthrough & FAQ
-├── robotwin_plugin/                          # Official RoboTwin 2.0 policy plugin (deploy_policy.py/.yml)
-├── scripts/                                  # End-to-end training, headless SAPIEN eval & chart scripts
-└── src/
-    ├── backbone.py                           # Frozen V-JEPA 2 ViT-L (2-frame tubelet) + Flan-T5-base
-    ├── model.py                              # 93.1M JEPAFlowPolicy (PreFusion + 12L 1D-RoPE DiT + FLARE + CFG)
-    ├── extract_features.py                   # 4-thread MP4 decoder + per-token int8 mmap extractor
-    ├── train.py                              # BF16 + TF32 + torch.compile + EMA trainer
-    ├── policy_wrapper.py                     # Closed-loop ring-buffer & ODE action-chunk controller
-    ├── eval_robotwin.py                      # Official RoboTwin 2.0 SAPIEN closed-loop evaluator
-    ├── record_best_videos.py                 # Replay & record fastest winning seeds
-    └── summarize_eval.py                     # Leaderboard JSON/Markdown aggregator
-```
+### What This Experiment Confirms
+1. **Human-Video JEPA Representations Transfer Directly to High-Frequency Bimanual Control**: Replacing Meta's 16 s/step single-arm MPC with a compact `93.1M` 1D-RoPE DiT Flow + FLARE head lets a single unified 50-task checkpoint train in **73 minutes on 1× A100** and solve **10/10 diverse dual-arm tasks** on `demo_clean` (**`48.0%` Easy mean**, rivaling 3B $\pi_0$'s `46.4%`).
+2. **Real Zero-Augmentation Domain-Randomization Resistance Exists**: Without a single color, background, or lighting augmentation during training, `JEPA-Flow-50` hits **`30%` Hard SR on both `place_empty_cup` and `click_bell`** (`6.0%` 10-task mean — 10× `DP`, 3.5× `ACT`, and ahead of 3D-pointcloud `DP3`), visually confirmed to ignore dense unseen clutter and textured tables.
+
+### Honest Limitations & What Is NOT Solved Yet
+1. **Not Yet Full 50-Task × 100-Trial Coverage**: Our 10-task × 10-trial evaluation (`200` rollouts) has higher per-task statistical variance (±10% per trial) and does not yet cover all 50 RoboTwin 2.0 tasks.
+2. **Hard-Mode Collapse on Precision Multi-Stage Bimanual Tasks (`0/10`)**: On `handover_block`, `stack_blocks_two`, `open_laptop`, `beat_block_hammer`, `lift_pot`, `grab_roller`, `place_dual_shoes`, and `blocks_ranking_rgb`, Hard SR drops to **`0.0%`**. This directly refutes any "completely solved JEPA" hype: a completely frozen `256px → 8×8` spatial grid with zero input perturbation cannot yet handle ±3 cm tabletop height shifts and heavy clutter on sub-centimeter dual-arm handoffs.
+3. **Missing `-FLARE` Controlled Ablation**: Although `FLARE` converged cleanly (`cos = 0.9912`), we have not yet trained a matched `flare_weight = 0.0` twin on the same cache to isolate how many percentage points came from FLARE vs. frozen `V-JEPA 2` alone.
+4. **Stochastic ODE Replay Variance**: Because Rectified Flow samples fresh Gaussian noise $\epsilon \sim \mathcal{N}(0, I)$ per rollout, 5 of the 12 re-rendered best-seed replays missed on their single replay attempt; only the **7 independently replay-verified `PASS` GIFs** are showcased above, with every verdict audited in [`benchmarks/01_robotwin_flagship10/video_replay_audit.txt`](benchmarks/01_robotwin_flagship10/video_replay_audit.txt).
+
+### Next Steps for v2 (Targeting Hard > 20%)
+- Unfreeze the top 2 blocks of `V-JEPA 2` with lightweight LoRA (`rank = 16`) + standard color/lighting/cutout augmentation.
+- Increase head-camera spatial resolution (`384px` / `12×12` grid or dense-loss `V-JEPA 2.1`).
+- Run a paired `flare_weight = 0.0` control checkpoint on the exact same 10-task suite to isolate FLARE's causal effect.
 
 ---
 
-## 5. Quickstart (Reproduce End-to-End on 1× A100)
+## 6. Quickstart & Reproducibility
 
 ```bash
 # 1. Install training dependencies
 pip install -r requirements.txt
 
 # 2. Download official RoboTwin 2.0 LeRobot v2.1 (all 50 tasks x 50 demo_clean = 2.4 GB),
-#    extract frozen V-JEPA 2 int8 spatial cache (~85 min), and train 40k steps (~73 min):
+#    extract frozen V-JEPA 2 int8 mmap (~85 min), and train 40k steps (~73 min on 1x A100):
 bash scripts/run_pipeline.sh
 
-# 3. Set up RoboTwin 2.0 headless Vulkan + SAPIEN 3.0 + MPLib 0.2.1 (Python 3.10, no CuRobo):
+# 3. Install headless Vulkan + SAPIEN 3.0 + MPLib 0.2.1 (Python 3.10, no CuRobo):
 bash scripts/setup_eval_env.sh
 
-# 4. Run closed-loop evaluation on the 10 flagship tasks (or --tasks all50):
+# 4. Evaluate on the 10 flagship tasks (or --tasks all50):
 python src/eval_robotwin.py \
   --ckpt checkpoints/ema_step_40000.pt \
   --tasks flagship \
   --configs demo_clean,demo_randomized \
   --trials 10 --exec_steps 8 --ode_steps 10 --cfg_scale 1.5
 
-# 5. Replay & record fastest verified PASS rollouts + rebuild charts/benchmarks:
+# 5. Replay & record best verified PASS rollouts + rebuild SVG assets:
 python src/record_best_videos.py --eval_dir results/eval_flagship10 --ckpt checkpoints/ema_step_40000.pt
 python scripts/build_repo_assets.py
 ```
 
 ---
 
-## 6. Honest Limitations & Audit Disclosures
-
-1. **No `-FLARE` Ablation Yet**: While `FLARE` future-latent alignment converged cleanly (`cos = 0.9912`), we have not yet trained a matched `flare_weight = 0.0` control checkpoint to isolate FLARE's exact marginal percentage-point gain over frozen `V-JEPA 2` + `DiT-Flow` alone.
-2. **10-Task × 10-Trial Evaluation Scope**: Due to single-GPU SAPIEN `TOPP`/PhysX simulation cost (~4–12 min per failed 400–1200 step episode), we evaluated 10 representative bimanual tasks × 10 trials per setting (`200` rollouts) rather than all 50 tasks × 100 trials (`10,000` rollouts).
-3. **Stochastic ODE Replay Audit**: Because Rectified Flow Matching samples fresh Gaussian noise $\epsilon \sim \mathcal{N}(0, I)$ per rollout, 5 of the 12 re-rendered showcase seeds missed on their single replay attempt; only the **7 independently replay-verified `PASS` videos** are displayed in this README, and all replay verdicts are logged verbatim in [`video_replay_audit.txt`](benchmarks/01_robotwin_flagship10/video_replay_audit.txt).
-4. **Hard-Mode Bottleneck on Precision Dual-Arm Tasks**: `0%` Hard SR on multi-stage bimanual tasks (`handover_block`, `stack_blocks_two`, `open_laptop`, `beat_block_hammer`) shows that a completely frozen `256px → 8×8` spatial grid with zero input augmentation is insufficient under ±3 cm table-height randomization and heavy clutter—pointing directly to v2 (`LoRA` on the last 2 ViT-L blocks + `384px` / `V-JEPA 2.1` dense features + standard visual augmentation).
-
----
-
 ## Acknowledgments
 
-Built on Meta FAIR's [`V-JEPA 2`](https://huggingface.co/facebook/vjepa2-vitl-fpc64-256), Google's [`Flan-T5`](https://huggingface.co/google/flan-t5-base), and the [`RoboTwin 2.0`](https://github.com/RoboTwin-Platform/RoboTwin) bimanual benchmark. Inspired by the open, falsifiable evaluation ethos of [`vanwayplus/open_solved_jepa`](https://github.com/vanwayplus/open_solved_jepa).
+Built with Meta FAIR's [`V-JEPA 2`](https://huggingface.co/facebook/vjepa2-vitl-fpc64-256), Google's [`Flan-T5`](https://huggingface.co/google/flan-t5-base), and the [`RoboTwin 2.0`](https://github.com/RoboTwin-Platform/RoboTwin) bimanual benchmark. Directly inspired by the empirical verification workflow of [`vanwayplus/open_solved_jepa`](https://github.com/vanwayplus/open_solved_jepa).
