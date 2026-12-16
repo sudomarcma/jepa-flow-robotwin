@@ -107,17 +107,17 @@ Evaluated in the official [`RoboTwin-Platform/RoboTwin`](https://github.com/Robo
 
 Inspired directly by the two signature stress tests in [`vanwayplus/open_solved_jepa`](https://github.com/vanwayplus/open_solved_jepa), we audited our **exact unmodified 40k-step checkpoint (`ema_step_40000.pt`)** across **12 controlled SAPIEN rollouts** (`src/stress_tests.py`, zero retraining, **identical initial scene seed** and **fixed ODE Gaussian noise `torch_seed=1234`** so any trajectory difference is 100% causally attributable to language). Full JSON logs live in [`benchmarks/02_zero_shot_stress_tests/stress_metrics.json`](benchmarks/02_zero_shot_stress_tests/stress_metrics.json).
 
-> **Headline Finding — All 3 Zero-Shot Steering Claims Are Empirically FALSIFIED Under Standard RoboTwin Imitation:**
-> Without explicit multi-stride speed data, synthetic counterfactual reversal (`nll_rev`), or multi-goal same-scene training, a frozen `V-JEPA 2 + Flan-T5 + FLARE + Flow` policy exhibits **Visual Shortcut Dominance**: because every RoboTwin 2.0 task has a unique tabletop object layout, the visual + proprioceptive tokens alone uniquely identify the canonical trajectory (`flow_mse = 0.00071`), causing the policy to largely ignore unseen speed adverbs, mid-flight `"Stop! Pull back"` commands, and alternative same-scene object instructions.
+> **Headline Finding — None of the 3 Zero-Shot Steering Behaviors Appeared in Our Checkpoint (n = 1 rollout per condition, so read this as a strong negative signal, not a statistical proof):**
+> Without explicit multi-stride speed data, synthetic counterfactual reversal (`nll_rev`), or multi-goal same-scene training, a frozen `V-JEPA 2 + Flan-T5 + FLARE + Flow` policy exhibits **Visual Shortcut Dominance**: because every RoboTwin 2.0 task has a unique tabletop object layout, the visual + proprioceptive tokens alone uniquely identify the canonical trajectory (`flow_mse = 0.00071`), and our leading hypothesis is that this lets the policy largely ignore unseen speed adverbs, mid-flight `"Stop! Pull back"` commands, and alternative same-scene object instructions.
 
 ### 4.1 Test A: Zero-Shot Unseen Conversational Adverb Speed & Smoothness Control
 
 | Task (Fixed Scene & ODE Noise) | `gentle_slow` (*"carefully and gently, very slowly..."*) | `neutral` (*"steadily, ..."*) | `urgent_fast` (*"hurry, rapidly and quickly...!"*) | `fast / slow` EEF Ratio | Verdict |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `place_empty_cup` (seed `100002`) | PASS (`151` st) · `8.823 cm/s` · jerk `26.5` | PASS (`144` st) · `8.822 cm/s` · jerk `20.3` | PASS (`146` st) · `8.835 cm/s` · jerk `24.6` | **`1.001×`** | **No speed control** (flat) |
-| `click_bell` (seed `100008`) | FAIL (`120` st stall) · `7.337 cm/s` · jerk `24.9` | PASS (`69` st) · `7.642 cm/s` · jerk `25.3` | PASS (`67` st) · `7.875 cm/s` · jerk `25.3` | **`1.073×`** | **OOD hesitation only** (`neutral` vs `fast`: `+3.0%`) |
+| `click_bell` (seed `100008`) | Not done within the `120`-step test cap (hovers above bell) · `7.337 cm/s` · jerk `24.9` | PASS (`69` st) · `7.642 cm/s` · jerk `25.3` | PASS (`67` st) · `7.875 cm/s` · jerk `25.3` | **`1.073×`** | **No real speed control** (`neutral` vs `fast`: `+3.0%`) |
 
-| `place_empty_cup` — 3-Way Adverb Control (`1.001×`, Flat) | `click_bell` — 3-Way Adverb Control (`1.073×`, Slow OOD Stall) |
+| `place_empty_cup` — 3-Way Adverb Control (`1.001×`, Flat) | `click_bell` — 3-Way Adverb Control (`1.073×`, `gentle_slow` hovers, never finishes) |
 | :---: | :---: |
 | <img src="assets/stress1_adverb_speed_place_empty_cup.gif" width="440" alt="Adverb speed test on place_empty_cup"/> | <img src="assets/stress1_adverb_speed_click_bell.gif" width="440" alt="Adverb speed test on click_bell"/> |
 
@@ -144,7 +144,7 @@ Starting from the **pixel-identical initial frame** (`initial_pixel_l1_diff = 0.
   <img src="assets/stress3_identical_scene_branching.gif" width="620" alt="Identical scene semantic branching on stack_blocks_two"/>
 </p>
 
-> **Why This Negative Result Matters:** It directly isolates the boundary between **visual-motor transfer** (which works well: `48%` Easy / `30%` zero-aug Hard on `place_empty_cup` & `click_bell`) and **language-steerable counterfactual control** (which does **not** emerge spontaneously from frozen V-JEPA 2 + Flan-T5 + FLARE alone). It empirically validates why `vanwayplus/open_solved_jepa` required explicit `nll_rev` reverse-trajectory supervision and multi-goal shared-scene environments (like LIBERO-Goal) rather than relying on passive zero-shot emergence.
+> **Why This Negative Result Matters:** It directly isolates the boundary between **visual-motor transfer** (which works well: `48%` Easy / `30%` zero-aug Hard on `place_empty_cup` & `click_bell`) and **language-steerable counterfactual control** (which does **not** emerge spontaneously from frozen V-JEPA 2 + Flan-T5 + FLARE alone). It is consistent with (though does not by itself prove) the design choice in `vanwayplus/open_solved_jepa` of adding explicit `nll_rev` reverse-trajectory supervision and training on multi-goal shared-scene environments (like LIBERO-Goal) instead of relying on passive zero-shot emergence. A controlled follow-up (same model + speed/reversal/multi-goal data) is needed to confirm the causal story.
 
 ---
 

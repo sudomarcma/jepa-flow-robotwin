@@ -64,16 +64,18 @@ Evaluated inside official [`RoboTwin-Platform/RoboTwin`](https://github.com/Robo
 
 To directly test whether frozen `V-JEPA 2 + Flan-T5 + FLARE + Flow` spontaneously exhibits the zero-shot behavioral properties highlighted in [`vanwayplus/open_solved_jepa`](https://github.com/vanwayplus/open_solved_jepa), we ran `src/stress_tests.py` on the unmodified `ema_step_40000.pt` weights under strict causal controls (**identical scene seed** and **fixed ODE noise seed `torch_seed = 1234`**). Raw metrics are archived in [`benchmarks/02_zero_shot_stress_tests/stress_metrics.json`](../benchmarks/02_zero_shot_stress_tests/stress_metrics.json):
 
-1. **Zero-Shot Unseen Conversational Adverb Speed & Smoothness Control (Falsified)**:
+> Each condition was run once (n = 1). These are strong negative signals, not statistically powered tests.
+
+1. **Zero-Shot Unseen Conversational Adverb Speed & Smoothness Control (Not Observed)**:
    - `place_empty_cup` (seed `100002`): `gentle_slow = 8.823 cm/s` (`151` st, PASS), `neutral = 8.822 cm/s` (`144` st, PASS), `urgent_fast = 8.835 cm/s` (`146` st, PASS) → **`fast / slow = 1.001×`** (flat).
-   - `click_bell` (seed `100008`): `gentle_slow = 7.337 cm/s` (`120` st timeout stall), `neutral = 7.642 cm/s` (`69` st, PASS), `urgent_fast = 7.875 cm/s` (`67` st, PASS) → **`fast / slow = 1.073×`** (`neutral` vs `urgent_fast` = `+3.0%`).
-2. **In-Flight Counterfactual Motor Reversal (Falsified)**:
+   - `click_bell` (seed `100008`): `gentle_slow = 7.337 cm/s` (did not finish within the `120`-step test cap; hovers above the bell), `neutral = 7.642 cm/s` (`69` st, PASS), `urgent_fast = 7.875 cm/s` (`67` st, PASS) → **`fast / slow = 1.073×`** (`neutral` vs `urgent_fast` = `+3.0%`).
+2. **In-Flight Counterfactual Motor Reversal (Not Observed)**:
    - `place_empty_cup` (mid-approach switch at `t = 55` to *"Stop! Pull your arm back away from the cup and return to rest."*, action queue cleared immediately): **still completed the original task (`153` st vs `152` st control)**, with `pre_vs_post_eef_cosine = +0.4232` (forward continuation, far from `< -0.2` reversal) and `post_switch_eef_l2_vs_control = 2.19 cm`.
    - `grab_roller` (mid-approach switch at `t = 35` to *"Stop! Release the roller and pull both arms back away from it."*): **still completed the original task (`84` st vs `79` st control)**, with `pre_vs_post_eef_cosine = +0.5628` and `post_switch_eef_l2_vs_control = 2.21 cm`.
-3. **Identical-Scene Semantic Branching (`stack_blocks_two`, Falsified)**:
+3. **Identical-Scene Semantic Branching (`stack_blocks_two`, Not Observed)**:
    - From pixel-identical `t = 0` (`initial_pixel_l1_diff = 0.000000`), switching to *"Grab the green block with the left arm and move it to the left."* yielded `mean_eef_divergence = 2.74 cm` (`max = 10.27 cm` phase shift) while **visually still reaching with the right arm for the red block**.
 
-**Mechanistic Explanation (Visual Shortcut Dominance):**
+**Leading Hypothesis (Visual Shortcut Dominance, not yet causally tested):**
 Because RoboTwin 2.0's 50 tasks exhibit a near 1-to-1 bijection between tabletop object layout and canonical behavior—and all `demo_clean` trajectories run at uniform 15 fps with no counterfactual aborts—the DiT policy minimizes `flow_mse` (`0.00071`) by routing control primarily through the `96 × 1024` V-JEPA 2 spatial tokens and `28D` proprioception, treating language as a low-weight tie-breaker even with `10%` CFG dropout and `cfg_scale = 1.5`. Consequently, **true zero-shot adverb velocity scaling and in-flight counterfactual reversal require explicit data/objective support** (multi-stride speed labels, synthetic time-reversed `nll_rev` counterfactuals, and multi-goal shared-scene layouts) rather than emerging automatically from frozen JEPA embeddings.
 
 ---

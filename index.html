@@ -127,15 +127,15 @@
     </div>
 
     <h2>3. Zero-Shot Language-Steering Stress-Test Suite (Controlled Falsification Audit)</h2>
-    <p>Running our exact unmodified <code>ema_step_40000.pt</code> checkpoint under fixed initial scenes and fixed ODE noise (<code>torch_seed=1234</code>, 12 live SAPIEN rollouts) <strong>empirically falsifies</strong> free zero-shot emergence of adverb speed scaling, mid-flight counterfactual motor reversal, and novel same-scene branching under standard 1-task-per-scene RoboTwin imitation — diagnosing <strong>Visual Shortcut Dominance</strong>.</p>
+    <p>Running our exact unmodified <code>ema_step_40000.pt</code> checkpoint under fixed initial scenes and fixed ODE noise (<code>torch_seed=1234</code>, 12 live SAPIEN rollouts) showed <strong>no zero-shot emergence</strong> of adverb speed scaling, mid-flight counterfactual motor reversal, or novel same-scene branching under standard 1-task-per-scene RoboTwin imitation (n = 1 per condition). Our leading hypothesis is <strong>Visual Shortcut Dominance</strong>.</p>
     <div class="grid-2">
       <div class="card">
         <img src="assets/stress1_adverb_speed_place_empty_cup.gif" alt="Adverb speed test on place_empty_cup"/>
-        <div class="cap"><span class="pill pill-neg">FALSIFIED · 1.001×</span> <strong>Adverb Speed — place_empty_cup</strong>: <code>gentle_slow</code> 8.823 cm/s (151 st) vs <code>neutral</code> 8.822 cm/s (144 st) vs <code>urgent_fast</code> 8.835 cm/s (146 st).</div>
+        <div class="cap"><span class="pill pill-neg">NOT OBSERVED · 1.001×</span> <strong>Adverb Speed — place_empty_cup</strong>: <code>gentle_slow</code> 8.823 cm/s (151 st) vs <code>neutral</code> 8.822 cm/s (144 st) vs <code>urgent_fast</code> 8.835 cm/s (146 st).</div>
       </div>
       <div class="card">
         <img src="assets/stress1_adverb_speed_click_bell.gif" alt="Adverb speed test on click_bell"/>
-        <div class="cap"><span class="pill pill-neg">FALSIFIED · 1.073×</span> <strong>Adverb Speed — click_bell</strong>: <code>neutral</code> (69 st) vs <code>urgent_fast</code> (67 st) differ by only +3.0%; <code>gentle_slow</code> stalls OOD (120 st timeout).</div>
+        <div class="cap"><span class="pill pill-neg">NOT OBSERVED · 1.073×</span> <strong>Adverb Speed — click_bell</strong>: <code>neutral</code> (69 st) vs <code>urgent_fast</code> (67 st) differ by only +3.0%; <code>gentle_slow</code> hovers and does not finish within the 120-step test cap.</div>
       </div>
       <div class="card">
         <img src="assets/stress2_counterfactual_place_empty_cup.gif" alt="Counterfactual reversal on place_empty_cup"/>
